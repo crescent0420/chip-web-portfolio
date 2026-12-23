@@ -65,7 +65,7 @@ test.describe('content', () => {
     const services = page.locator('section[aria-labelledby="home-services"]').getByRole('listitem')
     await expect(services).toHaveCount(6)
     await expect(page.getByRole('heading', { name: 'Inzira' })).toBeVisible()
-    for (const name of ['Mugwaneza Parfait', 'Ishimwe Crescent', 'Iradukunda Hirwa Divin', 'Hategekimana Omar']) {
+    for (const name of ['Ishimwe Crescent', 'Hategekimana Omar', 'Iradukunda Hirwa Divin', 'Mugwaneza Parfait']) {
       await expect(page.getByText(name, { exact: true }).first()).toBeVisible()
     }
   })
@@ -95,6 +95,13 @@ test.describe('content', () => {
     await expect(page.getByText('MP', { exact: true })).toBeVisible()
     await expect(page.getByText('Profile coming soon')).toBeVisible()
     await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveCount(2)
+    // C.H.I.P order
+    await expect(page.locator('section[aria-labelledby="team-heading"]').getByRole('heading', { level: 3 })).toHaveText([
+      'Ishimwe Crescent',
+      'Hategekimana Omar',
+      'Iradukunda Hirwa Divin',
+      'Mugwaneza Parfait',
+    ])
   })
 
   test('a service link opens the Services page at that service', async ({ page }) => {

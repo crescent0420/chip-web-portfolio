@@ -17,9 +17,14 @@ const sendEmail: SendEmail | null = resend
     }
   : null
 
+// A sender of our own means the team verified its domain in Resend; only then can
+// Resend deliver to visitors, so only then is the "we got your message" note sent.
+const ownSender = process.env.CONTACT_FROM_EMAIL || undefined
+
 const handle = createContactHandler({
   toEmail: process.env.CONTACT_TO_EMAIL || undefined,
-  fromEmail: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM_EMAIL,
+  fromEmail: ownSender ?? DEFAULT_FROM_EMAIL,
+  sendReceipt: Boolean(ownSender) && process.env.CONTACT_RECEIPT !== 'off',
   sendEmail,
   // Lives as long as this copy of the function stays warm.
   limiter: createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000 }),

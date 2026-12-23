@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buildEmail, createContactHandler, oneLine, type ContactDeps, type LogEntry, type OutgoingEmail } from './contact-handler'
+import { buildEmail, buildReceipt, createContactHandler, oneLine, type ContactDeps, type LogEntry, type OutgoingEmail } from './contact-handler'
 import { MAX_BODY_BYTES } from './contact-schema'
 import { createRateLimiter } from './rate-limit'
 
@@ -179,6 +179,66 @@ describe('POST /api/contact', () => {
     for (const secret of [valid.name, valid.email, valid.phone, valid.message, 'bad']) {
       expect(written).not.toContain(secret)
     }
+  })
+})
+
+describe('visitor receipt', () => {
+  it('sends no receipt unless it is turned on', async () => {
+    const { handle, sent } = setup()
+    await handle(post(valid))
+    expect(sent.map((e) => e.to)).toEqual(['team@example.com'])
+  })
+
+  it('sends the team email first, then the receipt to the visitor', async () => {
+    const { handle, sent } = setup({ sendReceipt: true, fromEmail: 'CHIP Solutions <hello@chip.test>' })
+    const response = await handle(post(valid))
+    expect(response.status).toBe(200)
+    expect(sent.map((e) => e.to)).toEqual(['team@example.com', 'aline@example.com'])
+    expect(sent[1].replyTo).toBe('team@example.com')
+  })
+
+  it('repeats nothing the visitor typed', () => {
+    const email = buildReceipt('aline@example.com', { fromEmail: 'f', teamEmail: 't' })
+    expect(email.text).not.toContain('Aline')
+    expect(email.text).not.toContain(valid.message)
+    expect(email.subject).not.toContain('Aline')
+  })
+
+  it('still answers SENT when only the receipt fails, and logs why', async () => {
+    let calls = 0
+    const { handle, logs } = setup({
+      sendReceipt: true,
+      sendEmail: async () => (++calls === 1 ? { ok: true } : { ok: false, errorName: 'validation_error' }),
+    })
+    const response = await handle(post(valid))
+    expect(response.status).toBe(200)
+    expect(logs).toEqual([{ code: 'SENT', detail: 'receipt_failed:validation_error' }])
+  })
+
+  it('still answers SENT when the receipt throws', async () => {
+    let calls = 0
+    const { handle, logs } = setup({
+      sendReceipt: true,
+      sendEmail: async () => {
+        if (++calls === 1) return { ok: true }
+        throw new TypeError('network down')
+      },
+    })
+    expect((await handle(post(valid))).status).toBe(200)
+    expect(logs).toEqual([{ code: 'SENT', detail: 'receipt_failed:TypeError' }])
+  })
+
+  it('sends no receipt when the team email failed', async () => {
+    const to: string[] = []
+    const { handle } = setup({
+      sendReceipt: true,
+      sendEmail: async (email) => {
+        to.push(email.to)
+        return { ok: false, errorName: 'rate_limit_exceeded' }
+      },
+    })
+    expect((await handle(post(valid))).status).toBe(502)
+    expect(to).toEqual(['team@example.com'])
   })
 })
 

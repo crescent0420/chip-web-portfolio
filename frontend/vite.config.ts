@@ -9,5 +9,15 @@ export default defineConfig({
   test: {
     // Unit tests only; the browser tests in e2e/ run with Playwright (npm run test:e2e).
     include: ['src/**/*.test.ts'],
+    // `npm run test:coverage`: how much of the contact API logic, settings and content
+    // files the unit tests run. Pages and components are covered by the browser tests.
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**/*.ts', 'src/data/**/*.ts', 'src/config/**/*.ts'],
+      exclude: ['**/*.test.ts'],
+      reporter: ['text', 'json-summary'],
+      // CI fails if coverage drops below these.
+      thresholds: { lines: 95, functions: 90, branches: 85, statements: 95 },
+    },
   },
 })

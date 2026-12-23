@@ -258,7 +258,7 @@ export const fr: Dict = {
     updated: 'Dernière mise à jour : 23 décembre 2026. En bref : nous utilisons ce que vous nous envoyez uniquement pour vous répondre.',
     formTitle: 'Le formulaire de contact',
     form: (email) =>
-      `Quand vous envoyez le formulaire, votre nom, votre e-mail, votre numéro de téléphone (facultatif), le service choisi et votre message sont transmis à la boîte e-mail de l’équipe (${email}) par notre prestataire d’e-mail, Resend. Le site lui-même n’enregistre votre message nulle part. Nous gardons l’e-mail seulement le temps nécessaire pour échanger avec vous.`,
+      `Quand vous envoyez le formulaire, votre nom, votre e-mail, votre numéro de téléphone (facultatif), le service choisi et votre message sont transmis à la boîte e-mail de l’équipe (${email}) par notre prestataire d’e-mail, Resend. Le site en garde aussi une copie dans notre base de données, hébergée par Neon, pour que l’équipe voie et traite tous les messages au même endroit. Seule notre équipe peut y accéder, avec un mot de passe. Nous gardons les messages seulement le temps nécessaire pour échanger avec vous, puis nous les supprimons.`,
     statsTitle: 'Statistiques de visite',
     stats:
       'Nous comptons les visites avec Vercel Web Analytics pour savoir quelles pages sont utiles. Aucun cookie n’est utilisé, et les chiffres ne sont liés ni à vous ni à votre adresse IP : seuls la page, le site d’origine, le pays, le navigateur et le type d’appareil sont enregistrés, et la session de chaque visite est oubliée après 24 heures. Vous ne pouvez pas être suivi sur d’autres sites.',

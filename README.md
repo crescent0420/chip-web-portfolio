@@ -58,7 +58,7 @@ English has, or leaves one empty, so nothing can be forgotten. Emails to the tea
 ```bash
 npm run typecheck   # TypeScript
 npm run lint        # oxlint
-npm test            # unit tests (Vitest): contact API, rules, rate limit, content
+npm test            # unit tests (Vitest): contact API, admin API, rules, rate limit, content
 npm run test:coverage  # the same, with a coverage report (CI fails below 95% of lines)
 npm run build       # production build into dist/
 npm run test:e2e    # browser tests (Playwright) against the build: run `npm run build` first
@@ -66,7 +66,9 @@ npm run test:e2e    # browser tests (Playwright) against the build: run `npm run
 
 The browser tests open every page on a desktop and a phone screen, check accessibility with
 axe (WCAG 2.1 AA), the menus, the links and the contact form. They replace `/api/contact` with
-fake answers, so they never send a real email. First time only: `npx playwright install chromium`.
+fake answers, so they never send a real email. The admin inbox tests answer `/api/admin` with the
+real admin logic and an in-memory database. The database tests need `TEST_DATABASE_URL` (see
+[docs/admin.md](docs/admin.md)). First time only: `npx playwright install chromium`.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs all of the above on every pull request.
 
@@ -78,6 +80,10 @@ GitHub Actions (`.github/workflows/ci.yml`) runs all of the above on every pull 
 | `CONTACT_TO_EMAIL` | The team inbox |
 | `CONTACT_FROM_EMAIL` | Optional, only after a domain is verified in Resend. Also turns on the "we got your message" email to visitors |
 | `CONTACT_RECEIPT` | Optional: `off` stops that visitor email |
+| `DATABASE_URL` | Added by Vercel when the Neon database is connected. Saves every message for the admin inbox |
+| `ADMIN_PASSWORD` | Password for the admin inbox at `/admin` (Sensitive, at least 12 characters) |
+
+The team reads all messages at **/admin** (not linked on the site): [docs/admin.md](docs/admin.md).
 
 Never commit real keys; `frontend/.env.example` lists the names. After changing a variable,
 the next merge (or a redeploy of the **latest** deployment) picks it up. More in

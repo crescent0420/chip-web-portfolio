@@ -21,4 +21,6 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
+  // The team's inbox: its own plain page, not linked from the site (docs/admin.md).
+  { path: '/admin', lazy: () => import('./pages/AdminPage').then((m) => ({ Component: m.AdminPage })) },
 ])

@@ -13,7 +13,7 @@ export default defineConfig({
     // files the unit tests run. Pages and components are covered by the browser tests.
     coverage: {
       provider: 'v8',
-      include: ['src/lib/**/*.ts', 'src/data/**/*.ts', 'src/config/**/*.ts'],
+      include: ['src/lib/**/*.ts', 'src/server/**/*.ts', 'src/data/**/*.ts', 'src/config/**/*.ts'],
       // theme.ts only runs in a browser (it reads the page and the device setting):
       // e2e/theme.spec.ts tests it there.
       exclude: ['**/*.test.ts', 'src/lib/theme.ts'],

@@ -182,6 +182,55 @@ describe('POST /api/contact', () => {
   })
 })
 
+describe('saving for the admin inbox', () => {
+  const failingEmail: ContactDeps['sendEmail'] = async () => ({ ok: false, errorName: 'validation_error' })
+
+  it('saves the checked message with the time it arrived, and still emails it', async () => {
+    const saved: unknown[] = []
+    const { handle, sent, logs } = setup({ saveMessage: async (data, at) => void saved.push({ data, at }) })
+    expect((await handle(post(valid))).status).toBe(200)
+    expect(saved).toEqual([{ data: { ...valid, website: '' }, at: new Date('2026-12-23T10:00:00Z') }])
+    expect(sent).toHaveLength(1)
+    expect(logs).toEqual([{ code: 'SENT' }])
+  })
+
+  it('works with only the database (no email settings)', async () => {
+    const { handle } = setup({ sendEmail: null, toEmail: undefined, saveMessage: async () => {} })
+    expect((await read(await handle(post(valid)))).body.code).toBe('SENT')
+  })
+
+  it('shows success when the email fails but the message was saved', async () => {
+    const { handle, logs } = setup({ sendEmail: failingEmail, saveMessage: async () => {} })
+    expect((await read(await handle(post(valid)))).body.code).toBe('SENT')
+    expect(logs).toEqual([{ code: 'SENT', detail: 'email_failed:validation_error' }])
+  })
+
+  it('shows success when saving fails but the email went out', async () => {
+    const { handle, sent, logs } = setup({ saveMessage: () => Promise.reject(new TypeError('db down')) })
+    expect((await read(await handle(post(valid)))).body.code).toBe('SENT')
+    expect(sent).toHaveLength(1)
+    expect(logs).toEqual([{ code: 'SENT', detail: 'save_failed:TypeError' }])
+  })
+
+  it('shows an error when both fail', async () => {
+    const { handle, logs } = setup({ sendEmail: failingEmail, saveMessage: () => Promise.reject('down') })
+    expect((await read(await handle(post(valid)))).status).toBe(502)
+    expect(logs).toEqual([{ code: 'EMAIL_FAILED', detail: 'validation_error save_failed:unknown' }])
+  })
+
+  it('shows an error when saving fails and email is not set up', async () => {
+    const { handle } = setup({ sendEmail: null, saveMessage: () => Promise.reject(new Error('down')) })
+    expect((await handle(post(valid))).status).toBe(500)
+  })
+
+  it('does not save what the honeypot caught', async () => {
+    let saves = 0
+    const { handle } = setup({ saveMessage: async () => void saves++ })
+    await handle(post({ ...valid, website: 'spam.example' }))
+    expect(saves).toBe(0)
+  })
+})
+
 describe('visitor receipt', () => {
   it('sends no receipt unless it is turned on', async () => {
     const { handle, sent } = setup()

@@ -258,7 +258,7 @@ export const rw: Dict = {
     updated: 'Byavuguruwe bwa nyuma: 23 Ukuboza 2026. Muri make: ibyo utwoherereje tubikoresha gusa mu kugusubiza.',
     formTitle: 'Ifishi yo kutwandikira',
     form: (email) =>
-      `Iyo wohereje ifishi, amazina yawe, imeri yawe, nimero ya telefone (si ngombwa), serivisi wahisemo n’ubutumwa bwawe byoherezwa kuri imeri y’itsinda (${email}) binyuze kuri Resend, ikigo kitwoherereza imeri. Urubuga ubwarwo ntirubika ubutumwa bwawe ahantu na hamwe. Imeri tuyibika gusa igihe tuyikeneye ngo tuvugane nawe.`,
+      `Iyo wohereje ifishi, amazina yawe, imeri yawe, nimero ya telefone (si ngombwa), serivisi wahisemo n’ubutumwa bwawe byoherezwa kuri imeri y’itsinda (${email}) binyuze kuri Resend, ikigo kitwoherereza imeri. Urubuga kandi rubika kopi yabwo mu bubiko bwacu bw’amakuru buri kuri Neon, kugira ngo itsinda ribone kandi risubize ubutumwa bwose ahantu hamwe. Itsinda ryacu ryonyine ni ryo rishobora kubufungura, rikoresheje ijambo ry’ibanga. Ubutumwa tububika gusa igihe tubukeneye ngo tuvugane nawe, hanyuma tukabusiba.`,
     statsTitle: 'Imibare y’abasura urubuga',
     stats:
       'Tubara abasura amapaji dukoresheje Vercel Web Analytics kugira ngo tumenye amapaji afite akamaro. Ntikoresha cookies, kandi imibare ntihuzwa nawe cyangwa na aderesi yawe ya IP: yandika gusa ipaji, urubuga waturutseho, igihugu, mushakisha n’ubwoko bw’igikoresho, kandi yibagirwa buri gusura nyuma y’amasaha 24. Ntishobora kugukurikira ku zindi mbuga.',

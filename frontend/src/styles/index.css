@@ -14,6 +14,7 @@
   --color-line: #dcd6ca;       /* hairlines on paper */
   --color-gold: #b8893f;       /* logo gold: rules, icons, fills. Not for text on paper (2.9:1) */
   --color-gold-700: #8a6424;   /* gold text and accents on paper (4.95:1) */
+  --color-gold-800: #765420;   /* gold text on the darker paper-2 panels */
   --color-gold-300: #d9b36b;   /* gold text and accents on navy (8.5:1) */
 
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { configuredSocialLinks, mainNav, primaryCta, site, whatsappHref } from '../../config/site'
 import { services } from '../../data/services'
 import { Logo } from '../brand/Logo'
@@ -9,10 +9,13 @@ const year = new Date().getFullYear()
 export function Footer() {
   const socials = configuredSocialLinks()
   const whatsapp = whatsappHref()
+  // The contact page already is the call to action.
+  const showCta = useLocation().pathname !== '/contact'
 
   return (
     <footer className="on-dark bg-ink text-white">
       <div className="container-x pt-24 pb-10">
+        {showCta && (
         <div className="grid gap-12 border-b border-white/15 pb-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
             <p className="eyebrow text-gold-300">Have a problem worth solving?</p>
@@ -27,6 +30,7 @@ export function Footer() {
             </Link>
           </div>
         </div>
+        )}
 
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>

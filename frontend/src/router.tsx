@@ -1,19 +1,23 @@
 import { createBrowserRouter } from 'react-router'
 import { SiteLayout } from './components/layout/SiteLayout'
+import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
+import { PrivacyPage } from './pages/PrivacyPage'
+import { ServicesPage } from './pages/ServicesPage'
+import { WorkPage } from './pages/WorkPage'
 
 export const router = createBrowserRouter([
   {
     element: <SiteLayout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/work', element: <PlaceholderPage eyebrow="Work" title="Our projects." path="/work" /> },
-      { path: '/services', element: <PlaceholderPage eyebrow="Services" title="What we do." path="/services" /> },
-      { path: '/about', element: <PlaceholderPage eyebrow="About" title="Who we are." path="/about" /> },
-      { path: '/contact', element: <PlaceholderPage eyebrow="Contact" title="Let’s talk." path="/contact" /> },
-      { path: '/privacy', element: <PlaceholderPage eyebrow="Privacy" title="Privacy policy." path="/privacy" /> },
+      { path: '/work', element: <WorkPage /> },
+      { path: '/services', element: <ServicesPage /> },
+      { path: '/about', element: <AboutPage /> },
+      // Loaded only when needed: the form's checking library is the biggest part of the code.
+      { path: '/contact', lazy: () => import('./pages/ContactPage').then((m) => ({ Component: m.ContactPage })) },
+      { path: '/privacy', element: <PrivacyPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

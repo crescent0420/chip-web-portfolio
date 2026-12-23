@@ -4,7 +4,6 @@
  *
  * Values set to `null` are not configured yet: anything that depends on them
  * (a WhatsApp button, a social link...) is hidden until a real value is added.
- * Strings in [square brackets] are visible placeholders to replace before launch.
  */
 export const site = {
   name: 'CHIP',
@@ -13,16 +12,16 @@ export const site = {
   description:
     'CHIP Solutions is a young technology team in Rwanda offering IT support, web and mobile development and custom software for individuals, businesses and organisations.',
   /** Production URL without a trailing slash, e.g. https://chip.rw. Used for canonical and social links. */
-  url: null as string | null,
+  url: 'https://chip-solutions.vercel.app' as string | null,
 
-  email: 'hello@chip.example', // [TODO] replace with the real company inbox
+  email: 'chipsolutions4@gmail.com',
   phone: null as string | null, // e.g. '+250 7XX XXX XXX'
   /** WhatsApp number in international format, digits only, e.g. '2507XXXXXXXX'. */
   whatsapp: null as string | null,
-  location: '[City], Rwanda',
+  location: 'Kigali, Rwanda',
 
   social: {
-    github: null as string | null, // e.g. 'https://github.com/chip-solutions'
+    github: null as string | null,
     linkedin: null as string | null,
     x: null as string | null,
     instagram: null as string | null,

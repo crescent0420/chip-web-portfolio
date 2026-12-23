@@ -1,6 +1,11 @@
 import { Link } from 'react-router'
 import { primaryCta, site } from '../config/site'
+import { projects } from '../data/projects'
 import { services } from '../data/services'
+import { team } from '../data/team'
+import { ProcessSteps } from '../components/sections/ProcessSteps'
+import { ProjectCard } from '../components/sections/ProjectCard'
+import { SectionIntro } from '../components/sections/SectionIntro'
 import { ArrowRight } from '../components/ui/Arrows'
 import { PageMeta } from '../components/ui/PageMeta'
 import { Rotator } from '../components/ui/Rotator'
@@ -8,6 +13,7 @@ import { delay } from '../components/ui/motion'
 
 export function HomePage() {
   const marqueeItems = services.map((s) => s.title)
+  const featured = projects[0]
 
   return (
     <>
@@ -60,12 +66,55 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="container-x py-24 md:py-32">
-        <p className="eyebrow text-muted">Coming next</p>
-        <p className="reveal mt-4 max-w-2xl text-lg text-muted">
-          Services, featured projects, the team, how we work and the contact call-to-action are added in the next
-          build step.
-        </p>
+      <section className="container-x py-24 md:py-32" aria-labelledby="home-services">
+        <SectionIntro id="home-services" eyebrow="Services" title="Six ways we can help.">
+          From fixing the office printer to building the system your business runs on.
+        </SectionIntro>
+        <ul className="mt-14 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, i) => (
+            <li key={service.id} className="reveal border-b border-line sm:odd:border-r lg:border-r lg:[&:nth-child(3n)]:border-r-0" style={delay((i % 3) * 80)}>
+              <Link to={`/services#${service.id}`} className="group block h-full p-7 transition-colors hover:bg-paper-2">
+                <span className="eyebrow text-gold-700" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight">{service.title}</h3>
+                <p className="mt-3 text-muted">{service.summary}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {featured && (
+        <section className="bg-paper-2 py-24 md:py-32" aria-labelledby="home-work">
+          <div className="container-x">
+            <SectionIntro id="home-work" eyebrow="Our work" title="Built together, used for real." />
+            <div className="mt-14">
+              <ProjectCard project={featured} />
+            </div>
+            <Link to="/work" className="btn btn-outline mt-14">See all our work <ArrowRight /></Link>
+          </div>
+        </section>
+      )}
+
+      <section className="container-x py-24 md:py-32" aria-labelledby="home-team">
+        <SectionIntro id="home-team" eyebrow="The team" title="Four people, one team.">
+          Developers, IT support and security, working side by side.
+        </SectionIntro>
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((member, i) => (
+            <li key={member.name} className="reveal bg-paper p-7" style={delay(i * 80)}>
+              <p className="font-display text-xl font-semibold tracking-tight">{member.name}</p>
+              <p className="mt-1 text-sm text-muted">{member.role || 'Profile coming soon'}</p>
+            </li>
+          ))}
+        </ul>
+        <Link to="/about" className="btn btn-outline mt-10">Meet the team <ArrowRight /></Link>
+      </section>
+
+      <section className="container-x pb-24 md:pb-32" aria-labelledby="home-process">
+        <SectionIntro id="home-process" eyebrow="How we work" title="Simple, clear, step by step." />
+        <div className="mt-14">
+          <ProcessSteps />
+        </div>
       </section>
     </>
   )

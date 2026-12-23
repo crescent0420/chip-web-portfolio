@@ -89,16 +89,16 @@ export const team: TeamMember[] = [
     ],
     work: [
       {
-        title: 'ReelHaven',
-        link: { label: 'Live site', href: 'https://reelhaven-bice.vercel.app/' },
+        title: 'Akazi',
+        link: { label: 'Live site', href: 'https://akazi.co.rw' },
+      },
+      {
+        title: 'Eagles Apartment',
+        link: { label: 'Live site', href: 'https://eagles-apartment.netlify.app' },
       },
       {
         title: 'Ishurio',
         link: { label: 'Live site', href: 'https://ishurio.vercel.app/' },
-      },
-      {
-        title: 'Zener ID',
-        link: { label: 'Source', href: 'https://github.com/Parfai27/Zener-ID' },
       },
     ],
   },

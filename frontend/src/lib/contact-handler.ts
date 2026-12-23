@@ -42,6 +42,12 @@ export type ContactDeps = {
   /** Null when RESEND_API_KEY is missing. */
   sendEmail: SendEmail | null
   limiter: RateLimiter
+  /**
+   * Also email the visitor a short "we got your message" note. Only turn this on with a
+   * sender on the team's own verified domain: Resend's test sender can only write to
+   * the Resend account's own inbox.
+   */
+  sendReceipt?: boolean
   log: (entry: LogEntry) => void
   now?: () => Date
 }
@@ -122,6 +128,33 @@ export function buildEmail(data: ContactData, deps: Pick<ContactDeps, 'fromEmail
   }
 }
 
+/**
+ * The visitor's "we got your message" note. On purpose it repeats nothing the visitor
+ * typed (not even the name): anyone can enter someone else's address in the form, and
+ * this way our sender can never be used to deliver a stranger's text to them.
+ */
+export function buildReceipt(visitorEmail: string, deps: Pick<ContactDeps, 'fromEmail'> & { teamEmail: string }): OutgoingEmail {
+  const text = [
+    'Hello,',
+    '',
+    'Thank you for contacting CHIP Solutions. We received your message and will reply within two working days.',
+    '',
+    'If you did not send a message on chip-solutions.vercel.app, you can ignore this email.',
+    '',
+    '—',
+    'CHIP Solutions, Kigali',
+    'https://chip-solutions.vercel.app',
+  ].join('\n')
+
+  return {
+    from: deps.fromEmail,
+    to: visitorEmail,
+    replyTo: deps.teamEmail,
+    subject: 'We received your message: CHIP Solutions',
+    text,
+  }
+}
+
 export function createContactHandler(deps: ContactDeps) {
   const now = deps.now ?? (() => new Date())
 
@@ -170,6 +203,14 @@ export function createContactHandler(deps: ContactDeps) {
 
       const result = await deps.sendEmail(buildEmail(data, { fromEmail: deps.fromEmail, to: deps.toEmail, sentAt: now() }))
       if (!result.ok) return finish('EMAIL_FAILED', undefined, result.errorName)
+
+      // The team has the message now, so a failed receipt is only logged, never shown as an error.
+      if (deps.sendReceipt) {
+        const receipt = await deps
+          .sendEmail(buildReceipt(data.email, { fromEmail: deps.fromEmail, teamEmail: deps.toEmail }))
+          .catch((error: unknown) => ({ ok: false as const, errorName: error instanceof Error ? error.name : 'unknown' }))
+        if (!receipt.ok) return finish('SENT', undefined, `receipt_failed:${receipt.errorName}`)
+      }
 
       return finish('SENT')
     } catch (error) {

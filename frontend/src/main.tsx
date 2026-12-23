@@ -1,11 +1,17 @@
+import { Analytics } from '@vercel/analytics/react'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 import { router } from './router'
 import './styles/index.css'
 
+// Visitor stats (Vercel Web Analytics: no cookies). Only on the live site, so previews,
+// local runs and the tests never count as visits.
+const countVisits = import.meta.env.VITE_VERCEL_ENV === 'production'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RouterProvider router={router} />
+    {countVisits && <Analytics />}
   </StrictMode>,
 )

@@ -81,19 +81,26 @@ test.describe('content', () => {
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
   })
 
-  test('“Our own work” links each member to their own page', async ({ page }) => {
+  test('“Our own work” lists each member’s projects with links as proof', async ({ page }) => {
     await page.goto('/work')
-    const section = page.locator('section', { has: page.getByRole('heading', { name: 'Each of us, individually.' }) })
-    await expect(section.getByRole('link', { name: /Mugwaneza Parfait/ })).toHaveAttribute('href', 'https://mugwaneza-parfait-portfolio.vercel.app/')
-    await expect(section.getByRole('link', { name: /Ishimwe Crescent/ })).toHaveAttribute('href', 'https://v0-ishimwe-crescent.vercel.app')
-    await expect(section.getByRole('link', { name: /Iradukunda Hirwa Divin/ })).toHaveAttribute('href', /Hirwa_Divin_Resume\.pdf$/)
+    const crescent = page.getByRole('region', { name: 'Ishimwe Crescent’s work' })
+    await expect(crescent.getByRole('link', { name: /Portfolio/ })).toHaveAttribute('href', 'https://v0-ishimwe-crescent.vercel.app')
+    await expect(crescent.getByRole('link', { name: /Simba Supermarket/ })).toHaveAttribute('href', 'https://simba-supermarket-sepia.vercel.app')
+    const parfait = page.getByRole('region', { name: 'Mugwaneza Parfait’s work' })
+    await expect(parfait.getByRole('link', { name: /Portfolio/ })).toHaveAttribute('href', 'https://mugwaneza-parfait-portfolio.vercel.app/')
+    await expect(parfait.getByRole('heading', { level: 4 })).toHaveText(['ReelHaven', 'Ishurio', 'Zener ID'])
+    const divin = page.getByRole('region', { name: 'Iradukunda Hirwa Divin’s work' })
+    await expect(divin.getByRole('heading', { name: 'Distributed SSH Blocklist' })).toBeVisible()
+    await expect(divin.getByRole('link', { name: /Résumé/ })).toHaveAttribute('href', /Hirwa_Divin_Resume\.pdf$/)
+    // Omar has not listed any work yet, so he gets no empty block
+    await expect(page.getByRole('region', { name: /Hategekimana Omar/ })).toHaveCount(0)
   })
 
   test('About shows a card per member, with a photo or initials', async ({ page }) => {
     await page.goto('/about')
     await expect(page.getByRole('img', { name: 'Photo of Ishimwe Crescent' })).toBeVisible()
     await expect(page.getByText('MP', { exact: true })).toBeVisible()
-    await expect(page.getByText('Profile coming soon')).toBeVisible()
+    await expect(page.getByText('Software Developer', { exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveCount(2)
     // C.H.I.P order
     await expect(page.locator('section[aria-labelledby="team-heading"]').getByRole('heading', { level: 3 })).toHaveText([

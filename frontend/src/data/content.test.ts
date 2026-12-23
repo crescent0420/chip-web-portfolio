@@ -33,6 +33,7 @@ describe('site content', () => {
       'Mugwaneza Parfait',
     ])
     for (const m of team) for (const link of m.links) expect(link.href).toMatch(/^https:\/\//)
+    for (const m of team) for (const item of m.work ?? []) if (item.link) expect(item.link.href).toMatch(/^https:\/\//)
   })
 
   it('only points to photos and pictures that exist', () => {

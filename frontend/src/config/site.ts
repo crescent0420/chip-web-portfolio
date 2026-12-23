@@ -15,10 +15,14 @@ export const site = {
   url: 'https://chip-solutions.vercel.app' as string | null,
 
   email: 'chipsolutions4@gmail.com',
-  /** Team phone numbers as shown on the site (international format, spaces allowed). Empty list = none shown. */
-  phones: ['+250 785 612 438', '+250 795 595 077'] as string[],
-  /** WhatsApp number in international format, digits only, e.g. '2507XXXXXXXX'. */
-  whatsapp: null as string | null,
+  /**
+   * Team phone numbers as shown on the site (international format, spaces allowed).
+   * `whatsapp: true` adds a WhatsApp link next to the number. Empty list = none shown.
+   */
+  phones: [
+    { number: '+250 785 612 438', whatsapp: true },
+    { number: '+250 795 595 077', whatsapp: true },
+  ] as { number: string; whatsapp: boolean }[],
   location: 'Kigali, Rwanda',
 
   social: {
@@ -56,10 +60,10 @@ export function configuredSocialLinks() {
     .map((key) => ({ label: socialLabels[key], href: site.social[key] as string }))
 }
 
-export function whatsappHref(message?: string) {
-  if (!site.whatsapp) return null
+/** A WhatsApp chat link for a number written with spaces, e.g. '+250 785 612 438' -> 'https://wa.me/250785612438'. */
+export function whatsappHref(phone: string, message?: string) {
   const text = message ? `?text=${encodeURIComponent(message)}` : ''
-  return `https://wa.me/${site.whatsapp}${text}`
+  return `https://wa.me/${phone.replace(/\D/g, '')}${text}`
 }
 
 /** A `tel:` link for a phone number written with spaces, e.g. '+250 785 612 438' -> 'tel:+250785612438'. */

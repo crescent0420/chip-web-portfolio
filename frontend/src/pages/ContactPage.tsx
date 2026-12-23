@@ -10,7 +10,6 @@ export function ContactPage() {
   const t = useT()
   const asked = params.get('service') ?? ''
   const initialService = services.some((s) => s.id === asked) ? asked : ''
-  const whatsapp = whatsappHref()
 
   return (
     <>
@@ -38,15 +37,17 @@ export function ContactPage() {
                 <h2 className="eyebrow text-muted">{t.contact.phone}</h2>
                 <ul className="mt-2 grid gap-1">
                   {site.phones.map((phone) => (
-                    <li key={phone}><a className="link-u inline-block text-lg" href={telHref(phone)}>{phone}</a></li>
+                    <li key={phone.number} className="flex flex-wrap items-baseline gap-x-4">
+                      <a className="link-u inline-block text-lg" href={telHref(phone.number)}>{phone.number}</a>
+                      {phone.whatsapp && (
+                        <a className="link-u text-sm font-semibold text-gold-800" href={whatsappHref(phone.number)} target="_blank" rel="noopener noreferrer"
+                          aria-label={`${t.contact.whatsapp} ${phone.number} ${t.common.newTab}`}>
+                          {t.contact.whatsapp}
+                        </a>
+                      )}
+                    </li>
                   ))}
                 </ul>
-              </div>
-            )}
-            {whatsapp && (
-              <div>
-                <h2 className="eyebrow text-muted">{t.contact.whatsapp}</h2>
-                <a className="link-u mt-2 inline-block text-lg" href={whatsapp} target="_blank" rel="noopener noreferrer">{t.contact.messageUs}</a>
               </div>
             )}
             <div>

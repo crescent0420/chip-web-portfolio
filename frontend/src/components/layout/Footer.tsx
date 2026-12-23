@@ -10,7 +10,6 @@ const year = new Date().getFullYear()
 export function Footer() {
   const t = useT()
   const socials = configuredSocialLinks()
-  const whatsapp = whatsappHref()
   // The contact page already is the call to action.
   const showCta = useLocation().pathname !== '/contact'
 
@@ -64,9 +63,19 @@ export function Footer() {
             <ul className="mt-4 grid gap-2.5">
               <li><a className="link-u" href={`mailto:${site.email}`}>{site.email}</a></li>
               {site.phones.map((phone) => (
-                <li key={phone}><a className="link-u" href={telHref(phone)}>{phone}</a></li>
+                <li key={phone.number}>
+                  <a className="link-u" href={telHref(phone.number)}>{phone.number}</a>
+                  {phone.whatsapp && (
+                    <>
+                      {' · '}
+                      <a className="link-u" href={whatsappHref(phone.number)} target="_blank" rel="noopener noreferrer"
+                        aria-label={`${t.contact.whatsapp} ${phone.number} ${t.common.newTab}`}>
+                        {t.contact.whatsapp}
+                      </a>
+                    </>
+                  )}
+                </li>
               ))}
-              {whatsapp && <li><a className="link-u" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
               <li className="text-white/70">{site.location}</li>
               {socials.map((social) => (
                 <li key={social.label}>

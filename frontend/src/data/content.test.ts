@@ -69,7 +69,7 @@ describe('small helpers', () => {
 
   it('makes call links from phone numbers written with spaces', () => {
     expect(telHref('+250 785 612 438')).toBe('tel:+250785612438')
-    for (const phone of site.phones) expect(telHref(phone)).toMatch(/^tel:\+2507\d{8}$/)
+    for (const phone of site.phones) expect(telHref(phone.number)).toMatch(/^tel:\+2507\d{8}$/)
   })
 
   it('lists only the social links that are set', () => {
@@ -78,18 +78,8 @@ describe('small helpers', () => {
     expect(configuredSocialLinks()).toHaveLength(set)
   })
 
-  it('builds a WhatsApp link only when a number is set', () => {
-    // site is read-only in the app; the test changes it for a moment and puts it back.
-    const editable = site as { whatsapp: string | null }
-    const saved = editable.whatsapp
-    try {
-      editable.whatsapp = null
-      expect(whatsappHref('Hi')).toBeNull()
-      editable.whatsapp = '250788000000'
-      expect(whatsappHref()).toBe('https://wa.me/250788000000')
-      expect(whatsappHref('Hi there')).toBe('https://wa.me/250788000000?text=Hi%20there')
-    } finally {
-      editable.whatsapp = saved
-    }
+  it('builds WhatsApp links from phone numbers written with spaces', () => {
+    expect(whatsappHref('+250 785 612 438')).toBe('https://wa.me/250785612438')
+    expect(whatsappHref('+250 785 612 438', 'Hi there')).toBe('https://wa.me/250785612438?text=Hi%20there')
   })
 })

@@ -25,12 +25,12 @@ describe('site content', () => {
     }
   })
 
-  it('lists the four team members, with only https links', () => {
+  it('lists the four team members in C.H.I.P order, with only https links', () => {
     expect(team.map((m) => m.name)).toEqual([
-      'Mugwaneza Parfait',
       'Ishimwe Crescent',
-      'Iradukunda Hirwa Divin',
       'Hategekimana Omar',
+      'Iradukunda Hirwa Divin',
+      'Mugwaneza Parfait',
     ])
     for (const m of team) for (const link of m.links) expect(link.href).toMatch(/^https:\/\//)
   })

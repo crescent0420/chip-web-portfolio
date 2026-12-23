@@ -14,17 +14,8 @@ export type TeamMember = {
   links: TeamLink[]
 }
 
+// Listed in the order that spells C.H.I.P: Crescent, Hategekimana, Iradukunda, Parfait.
 export const team: TeamMember[] = [
-  {
-    name: 'Mugwaneza Parfait',
-    role: 'Backend / Full-Stack Developer / IT Support',
-    bio: 'Not waiting for the future to happen—showing up every day to build it.',
-    links: [
-      { label: 'Portfolio', href: 'https://mugwaneza-parfait-portfolio.vercel.app/' },
-      { label: 'GitHub', href: 'https://github.com/Parfai27' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mugwaneza-parfait/' },
-    ],
-  },
   {
     name: 'Ishimwe Crescent',
     role: 'Full-Stack & Mobile Developer',
@@ -37,6 +28,12 @@ export const team: TeamMember[] = [
     ],
   },
   {
+    name: 'Hategekimana Omar',
+    role: '',
+    bio: '',
+    links: [],
+  },
+  {
     name: 'Iradukunda Hirwa Divin',
     role: 'Cybersecurity Specialist / IT Support',
     bio: 'Computer Science student at CCNY focused on Cybersecurity. I break things to help make them safer.',
@@ -46,10 +43,14 @@ export const team: TeamMember[] = [
     ],
   },
   {
-    name: 'Hategekimana Omar',
-    role: '',
-    bio: '',
-    links: [],
+    name: 'Mugwaneza Parfait',
+    role: 'Backend / Full-Stack Developer / IT Support',
+    bio: 'Not waiting for the future to happen—showing up every day to build it.',
+    links: [
+      { label: 'Portfolio', href: 'https://mugwaneza-parfait-portfolio.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/Parfai27' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mugwaneza-parfait/' },
+    ],
   },
 ]
 

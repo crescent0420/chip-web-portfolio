@@ -54,15 +54,18 @@ export const team: TeamMember[] = [
     // Temporary role chosen by Crescent's request (23 Dec 2026); Omar will send his own.
     role: 'Software Developer',
     bio: '',
+    photo: '/team/hategekimana-omar.jpg',
     links: [],
   },
   {
     name: 'Iradukunda Hirwa Divin',
     role: 'Cybersecurity Specialist / IT Support',
     bio: 'Computer Science student at CCNY focused on Cybersecurity. I break things to help make them safer.',
+    photo: '/team/iradukunda-hirwa-divin.jpg',
     links: [
       { label: 'Résumé', href: 'https://github.com/HirwaDivin1/HirwaDivin1/blob/main/Hirwa_Divin_Resume.pdf' },
       { label: 'GitHub', href: 'https://github.com/HirwaDivin1' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hirwadivin/' },
     ],
     work: [
       {
@@ -78,6 +81,7 @@ export const team: TeamMember[] = [
     name: 'Mugwaneza Parfait',
     role: 'Backend / Full-Stack Developer / IT Support',
     bio: 'Not waiting for the future to happen—showing up every day to build it.',
+    photo: '/team/mugwaneza-parfait.jpg',
     links: [
       { label: 'Portfolio', href: 'https://mugwaneza-parfait-portfolio.vercel.app/' },
       { label: 'GitHub', href: 'https://github.com/Parfai27' },

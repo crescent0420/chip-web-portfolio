@@ -181,15 +181,16 @@
 
   /* Testimonial carousel (shown only once real testimonials exist) */
   /* Language switch (EN / FR / RW) */
-  /* Language dropdown in the header (components/ui/LanguageSwitch.tsx) */
-  .lang-select { position: relative; display: inline-flex; align-items: center; height: 2.75rem; border: 1px solid var(--color-line); border-radius: 999px; transition: border-color .2s; }
-  .lang-select:hover, .lang-select:focus-within { border-color: var(--color-ink); }
-  .lang-select select { appearance: none; height: 100%; padding: 0 2.1rem 0 2.35rem; border-radius: 999px; background: transparent; color: var(--color-ink); font-size: .9rem; font-weight: 500; cursor: pointer; }
-  .lang-select select:focus-visible { outline: 2px solid var(--color-gold-700); outline-offset: 2px; }
+  /* Language picker (components/ui/LanguageSwitch.tsx): a round globe button like the
+     theme switch. The real <select> lies invisibly on top, so a click or tap opens the
+     browser's own list and the keyboard and screen readers work as usual. */
+  .lang-select { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); color: var(--color-ink); transition: border-color .2s; }
+  .lang-select:hover { border-color: var(--color-ink); }
+  .lang-select:focus-within { outline: 2px solid var(--color-gold-700); outline-offset: 3px; }
+  .lang-select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; border-radius: 999px; }
   .lang-select option { background: var(--color-paper); color: var(--color-ink); }
-  .lang-select__globe, .lang-select__chevron { position: absolute; pointer-events: none; color: var(--color-muted); }
-  .lang-select__globe { left: .85rem; width: 1.05rem; height: 1.05rem; }
-  .lang-select__chevron { right: .85rem; width: .75rem; height: .75rem; }
+  .lang-select__globe { width: 1.15rem; height: 1.15rem; pointer-events: none; }
+  .lang-select__code { position: absolute; right: -.2rem; bottom: -.2rem; padding: 0 .25rem; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-family: var(--font-mono); font-size: .55rem; line-height: 1rem; letter-spacing: .04em; pointer-events: none; }
 
   /* Light / dark switch in the header */
   .theme-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); transition: border-color .2s, background-color .2s; }

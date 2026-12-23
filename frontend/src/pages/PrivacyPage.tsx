@@ -21,9 +21,18 @@ export function PrivacyPage() {
             </p>
           </div>
           <div>
+            <h2 className="display-lg text-3xl">Visit statistics</h2>
+            <p className="mt-4 text-muted">
+              We count page visits with Vercel Web Analytics to see which pages are useful. It uses no cookies, and the
+              counts are not tied to you or your IP address: it records things like the page, the referring site, the
+              country, the browser and the type of device, and forgets each visit’s session after 24 hours. It cannot
+              follow you across other websites.
+            </p>
+          </div>
+          <div>
             <h2 className="display-lg text-3xl">What we do not do</h2>
             <p className="mt-4 text-muted">
-              We do not sell or share your details, add you to a mailing list, or use tracking or advertising cookies.
+              We do not sell or share your details, add you to a mailing list, or use any cookies.
               If you pick light or dark mode, that choice is saved only in your own browser.
               The site loads its fonts from Google Fonts, which sees your IP address like any website you visit.
             </p>

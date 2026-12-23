@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { configuredSocialLinks, site, whatsappHref } from '../config/site'
+import { configuredSocialLinks, site, telHref, whatsappHref } from '../config/site'
 import { en } from '../i18n/en'
 import { projects } from './projects'
 import { services } from './services'
@@ -11,7 +11,7 @@ const publicFile = (path: string) => fileURLToPath(new URL(`../../public${path}`
 
 describe('site content', () => {
   it('has no placeholders in the company details', () => {
-    expect(JSON.stringify(site)).not.toMatch(/\[|TODO|example/i)
+    expect(JSON.stringify(site)).not.toMatch(/\[[a-z]|TODO|example/i) // "[City]"-style gaps
     expect(site.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/)
     expect(site.url).toMatch(/^https:\/\/[^/]+$/)
   })
@@ -65,6 +65,11 @@ describe('small helpers', () => {
     expect(initials('Mugwaneza Parfait')).toBe('MP')
     expect(initials('Iradukunda Hirwa Divin')).toBe('IH')
     expect(initials('  omar ')).toBe('O')
+  })
+
+  it('makes call links from phone numbers written with spaces', () => {
+    expect(telHref('+250 785 612 438')).toBe('tel:+250785612438')
+    for (const phone of site.phones) expect(telHref(phone)).toMatch(/^tel:\+2507\d{8}$/)
   })
 
   it('lists only the social links that are set', () => {

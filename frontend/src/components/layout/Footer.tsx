@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { configuredSocialLinks, mainNav, primaryCta, site, whatsappHref } from '../../config/site'
+import { configuredSocialLinks, mainNav, primaryCta, site, telHref, whatsappHref } from '../../config/site'
 import { services } from '../../data/services'
 import { Logo } from '../brand/Logo'
 import { ArrowRight } from '../ui/Arrows'
@@ -63,7 +63,9 @@ export function Footer() {
             <h2 className="eyebrow text-white/60">{t.footer.contact}</h2>
             <ul className="mt-4 grid gap-2.5">
               <li><a className="link-u" href={`mailto:${site.email}`}>{site.email}</a></li>
-              {site.phone && <li><a className="link-u" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+              {site.phones.map((phone) => (
+                <li key={phone}><a className="link-u" href={telHref(phone)}>{phone}</a></li>
+              ))}
               {whatsapp && <li><a className="link-u" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
               <li className="text-white/70">{site.location}</li>
               {socials.map((social) => (

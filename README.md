@@ -42,7 +42,7 @@ All text lives in small TypeScript files, so no code changes are needed for cont
 | `src/data/team.ts` | Team members: role, bio, links, photo (`public/team/`) |
 | `src/data/projects.ts` | Team projects: facts like links, year and tech (pictures in `public/work/`) |
 
-A value set to `null` (for example `phone`) is simply not shown.
+A value set to `null` (for example `whatsapp`), or an empty `phones` list, is simply not shown.
 
 ### Languages
 

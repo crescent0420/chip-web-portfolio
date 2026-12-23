@@ -132,11 +132,20 @@ test.describe('content', () => {
     await expect(page.locator('#data-solutions')).toBeInViewport()
   })
 
-  test('the footer shows the team email and Kigali', async ({ page }) => {
+  test('the footer shows the team email, both phone numbers and Kigali', async ({ page }) => {
     await page.goto('/')
     const footer = page.getByRole('contentinfo')
     await expect(footer.getByRole('link', { name: 'chipsolutions4@gmail.com' }).first()).toHaveAttribute('href', 'mailto:chipsolutions4@gmail.com')
+    await expect(footer.getByRole('link', { name: '+250 785 612 438' })).toHaveAttribute('href', 'tel:+250785612438')
+    await expect(footer.getByRole('link', { name: '+250 795 595 077' })).toHaveAttribute('href', 'tel:+250795595077')
     await expect(footer.getByText('Kigali, Rwanda')).toBeVisible()
+  })
+
+  test('the contact page lists both phone numbers as call links', async ({ page }) => {
+    await page.goto('/contact')
+    const side = page.getByRole('complementary')
+    await expect(side.getByRole('link', { name: '+250 785 612 438' })).toHaveAttribute('href', 'tel:+250785612438')
+    await expect(side.getByRole('link', { name: '+250 795 595 077' })).toHaveAttribute('href', 'tel:+250795595077')
   })
 })
 

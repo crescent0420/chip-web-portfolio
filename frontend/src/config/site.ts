@@ -15,7 +15,8 @@ export const site = {
   url: 'https://chip-solutions.vercel.app' as string | null,
 
   email: 'chipsolutions4@gmail.com',
-  phone: null as string | null, // e.g. '+250 7XX XXX XXX'
+  /** Team phone numbers as shown on the site (international format, spaces allowed). Empty list = none shown. */
+  phones: ['+250 785 612 438', '+250 795 595 077'] as string[],
   /** WhatsApp number in international format, digits only, e.g. '2507XXXXXXXX'. */
   whatsapp: null as string | null,
   location: 'Kigali, Rwanda',
@@ -59,4 +60,9 @@ export function whatsappHref(message?: string) {
   if (!site.whatsapp) return null
   const text = message ? `?text=${encodeURIComponent(message)}` : ''
   return `https://wa.me/${site.whatsapp}${text}`
+}
+
+/** A `tel:` link for a phone number written with spaces, e.g. '+250 785 612 438' -> 'tel:+250785612438'. */
+export function telHref(phone: string) {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`
 }

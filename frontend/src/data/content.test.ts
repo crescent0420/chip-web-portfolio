@@ -38,7 +38,7 @@ describe('site content', () => {
 
   it('only points to photos and pictures that exist', () => {
     for (const m of team) if (m.photo) expect(existsSync(publicFile(m.photo)), m.photo).toBe(true)
-    for (const p of projects) if (p.image) expect(existsSync(publicFile(p.image.src)), p.image.src).toBe(true)
+    for (const p of projects) if (p.image) expect(existsSync(publicFile(p.image)), p.image).toBe(true)
   })
 
   it('credits each project to real team members', () => {
@@ -46,7 +46,7 @@ describe('site content', () => {
     for (const p of projects) {
       expect(p.members.length).toBeGreaterThan(0)
       for (const member of p.members) expect(names.has(member), member).toBe(true)
-      for (const link of p.links) expect(link.href).toMatch(/^https:\/\//)
+      expect(p.href).toMatch(/^https:\/\//)
     }
   })
 })

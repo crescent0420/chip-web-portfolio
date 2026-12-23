@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { site } from '../../config/site'
+import { useT } from '../../i18n'
 
 /** The chip mark from the logo. The frame uses currentColor; the "C" is always brand gold. */
 export function LogoMark({ className = 'size-8' }: { className?: string }) {
@@ -18,8 +19,9 @@ export function LogoMark({ className = 'size-8' }: { className?: string }) {
 /** Mark + wordmark, linking home. `tone` picks colours for light or dark backgrounds. */
 export function Logo({ tone = 'light', showTagline = false }: { tone?: 'light' | 'dark'; showTagline?: boolean }) {
   const onDark = tone === 'dark'
+  const t = useT()
   return (
-    <Link to="/" className="flex items-center gap-3" aria-label={`${site.fullName}, home`}>
+    <Link to="/" className="flex items-center gap-3" aria-label={t.common.homeLink(site.fullName)}>
       <LogoMark className={`size-9 ${onDark ? 'text-white' : 'text-ink'}`} />
       <span className="flex flex-col">
         <span className="wordmark text-[1.55rem]">{site.name}</span>{showTagline && " "}

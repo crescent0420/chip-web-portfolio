@@ -28,16 +28,18 @@ export const site = {
   },
 } as const
 
-export type NavItem = { label: string; to: string }
+/** Main menu. `key` names the label in src/i18n (common.nav). */
+export type NavItem = { key: 'work' | 'services' | 'about' | 'contact'; to: string }
 
 export const mainNav: NavItem[] = [
-  { label: 'Work', to: '/work' },
-  { label: 'Services', to: '/services' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { key: 'work', to: '/work' },
+  { key: 'services', to: '/services' },
+  { key: 'about', to: '/about' },
+  { key: 'contact', to: '/contact' },
 ]
 
-export const primaryCta: NavItem = { label: 'Discuss your project', to: '/contact' }
+/** Where the main call to action goes; its label is common.cta in src/i18n. */
+export const primaryCta = { to: '/contact' }
 
 const socialLabels: Record<keyof typeof site.social, string> = {
   github: 'GitHub',

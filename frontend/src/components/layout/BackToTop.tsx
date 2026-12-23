@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { prefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { useScrolledPast } from '../../hooks/useScrolledPast'
+import { useT } from '../../i18n'
 
 const oneScreen = () => window.innerHeight * 0.9
 
@@ -10,6 +11,7 @@ const oneScreen = () => window.innerHeight * 0.9
  * "Back to top" link (marked data-back-to-top-link) is on screen.
  */
 export function BackToTop() {
+  const t = useT()
   const scrolled = useScrolledPast(oneScreen)
   const [footerLinkVisible, setFooterLinkVisible] = useState(false)
 
@@ -45,8 +47,8 @@ export function BackToTop() {
     <button
       type="button"
       className={`back-to-top ${scrolled && !footerLinkVisible ? 'is-visible' : ''}`}
-      aria-label="Back to top"
-      title="Back to top"
+      aria-label={t.common.backToTop}
+      title={t.common.backToTop}
       onClick={goTop}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

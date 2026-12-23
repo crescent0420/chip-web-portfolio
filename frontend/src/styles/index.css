@@ -180,6 +180,12 @@
   .case-card:hover .case-arrow { transform: rotate(-45deg); background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
 
   /* Testimonial carousel (shown only once real testimonials exist) */
+  /* Language switch (EN / FR / RW) */
+  .lang-switch { display: inline-flex; border: 1px solid var(--color-line); border-radius: 999px; padding: .2rem; gap: .1rem; }
+  .lang-switch button { min-width: 2.4rem; height: 2.2rem; border-radius: 999px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--color-muted); transition: background-color .2s, color .2s; }
+  .lang-switch button:hover { color: var(--color-ink); }
+  .lang-switch button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+
   /* Light / dark switch in the header */
   .theme-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); transition: border-color .2s, background-color .2s; }
   .theme-toggle:hover { border-color: var(--color-ink); }

@@ -16,7 +16,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
         />
       ) : (
         <div
-          className="grid size-20 place-items-center rounded-full bg-ink font-display text-2xl font-semibold text-gold-300"
+          className="grid size-20 place-items-center rounded-full bg-navy font-display text-2xl font-semibold text-gold-300"
           aria-hidden="true"
         >
           {initials(member.name)}

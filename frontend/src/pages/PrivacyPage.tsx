@@ -24,6 +24,7 @@ export function PrivacyPage() {
             <h2 className="display-lg text-3xl">What we do not do</h2>
             <p className="mt-4 text-muted">
               We do not sell or share your details, add you to a mailing list, or use tracking or advertising cookies.
+              If you pick light or dark mode, that choice is saved only in your own browser.
               The site loads its fonts from Google Fonts, which sees your IP address like any website you visit.
             </p>
           </div>

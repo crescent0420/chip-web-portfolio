@@ -3,7 +3,7 @@ import { ArrowUpRight } from '../ui/Arrows'
 
 const statusStyle: Record<Project['status'], string> = {
   Live: 'bg-emerald-700 text-white',
-  Complete: 'bg-ink text-paper',
+  Complete: 'bg-navy text-white',
   'In progress': 'border border-ink text-ink',
 }
 

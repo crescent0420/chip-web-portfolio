@@ -27,7 +27,7 @@ export const team: TeamMember[] = [
   {
     name: 'Ishimwe Crescent',
     role: 'Full-Stack & Mobile Developer',
-    bio: 'IT student at the University of Rwanda who turns everyday problems into working web and mobile apps, from Spring Boot APIs to Flutter.',
+    bio: 'I turn everyday problems into working web and mobile apps, from Spring Boot APIs to Flutter.',
     photo: '/team/ishimwe-crescent.jpg',
     links: [
       { label: 'Portfolio', href: 'https://v0-ishimwe-crescent.vercel.app' },

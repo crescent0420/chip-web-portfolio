@@ -28,7 +28,7 @@ development, custom software, data work and IT consulting. The website has three
 | Name | Role on the site | One-line bio | Links |
 | --- | --- | --- | --- |
 | Mugwaneza Parfait | Backend / Full-Stack Developer / IT Support | Not waiting for the future to happen—showing up every day to build it. | [GitHub](https://github.com/Parfai27), [LinkedIn](https://www.linkedin.com/in/mugwaneza-parfait/), [Portfolio](https://mugwaneza-parfait-portfolio.vercel.app/) |
-| Ishimwe Crescent | Full-Stack & Mobile Developer *(draft, to approve)* | IT student at the University of Rwanda who turns everyday problems into working web and mobile apps, from Spring Boot APIs to Flutter. *(draft, to approve)* | [GitHub](https://github.com/crescent0420), [Portfolio](https://v0-ishimwe-crescent.vercel.app), LinkedIn (from the portfolio) |
+| Ishimwe Crescent | Full-Stack & Mobile Developer | I turn everyday problems into working web and mobile apps, from Spring Boot APIs to Flutter. *(approved 23 Dec 2026, without the student line)* | [GitHub](https://github.com/crescent0420), [Portfolio](https://v0-ishimwe-crescent.vercel.app), LinkedIn (from the portfolio) |
 | Iradukunda Hirwa Divin | Cybersecurity Specialist / IT Support | Computer Science student at CCNY focused on Cybersecurity. I break things to help make them safer. | [GitHub](https://github.com/HirwaDivin1), [Résumé](https://github.com/HirwaDivin1/HirwaDivin1/blob/main/Hirwa_Divin_Resume.pdf), LinkedIn coming soon |
 | Hategekimana Omar | Comes later | Comes later | Comes later |
 

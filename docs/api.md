@@ -103,13 +103,27 @@ Every answer is JSON with the same shape (an "envelope"), so the page handles al
 > created **with the new CHIP email itself**. Sending to other addresses later needs a verified
 > domain (for example `chip.rw`).
 
+### 4a. The visitor's receipt (added after Step 7)
+
+Once the team has its own sender (`CONTACT_FROM_EMAIL` set, domain verified in Resend), the visitor
+also gets a short "we received your message" email, sent **after** the team's email succeeded.
+
+- **To:** the visitor. **Reply-To:** the team inbox. **From:** `CONTACT_FROM_EMAIL`.
+- **Body:** a fixed text. It repeats nothing the visitor typed, not even the name: anyone can type
+  someone else's address into the form, and this way the form can never deliver a stranger's
+  words to them.
+- If the receipt fails, the answer is still `200 SENT` (the team has the message); the log says
+  `receipt_failed:<error name>`.
+- Off with the test sender (Resend would refuse it) and when `CONTACT_RECEIPT=off`.
+
 ## 5. Environment variables
 
 | Name | Required | Where | Notes |
 | --- | --- | --- | --- |
 | `RESEND_API_KEY` | yes | Vercel, Production + Preview, type **Sensitive** | Created by the team in Resend. Never committed, never pasted in chat. |
 | `CONTACT_TO_EMAIL` | yes | Vercel, Production + Preview | The new CHIP inbox. |
-| `CONTACT_FROM_EMAIL` | no | Vercel | Only after a domain is verified in Resend. |
+| `CONTACT_FROM_EMAIL` | no | Vercel | Only after a domain is verified in Resend. Turns on the receipt (4a). |
+| `CONTACT_RECEIPT` | no | Vercel | `off` stops the receipt. |
 
 `frontend/.env.example` (Step 4) lists these names with empty values.
 

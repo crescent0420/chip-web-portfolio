@@ -41,7 +41,8 @@ only lists their names.
 | --- | --- | --- | --- |
 | `RESEND_API_KEY` | Sensitive | Production + Preview | The Resend API key (only the team adds it) |
 | `CONTACT_TO_EMAIL` | Plain | Production + Preview | `chipsolutions4@gmail.com` |
-| `CONTACT_FROM_EMAIL` | Plain | optional | Only after a domain is verified in Resend |
+| `CONTACT_FROM_EMAIL` | Plain | optional | Only after a domain is verified in Resend, e.g. `CHIP Solutions <hello@your-domain>` |
+| `CONTACT_RECEIPT` | Plain | optional | `off` stops the visitor's "we got your message" email |
 
 Important rules:
 
@@ -51,6 +52,11 @@ Important rules:
 - Without `CONTACT_FROM_EMAIL` the email comes from `onboarding@resend.dev`. Resend only lets that
   test sender write to the email address the Resend account was created with, so
   `CONTACT_TO_EMAIL` must stay that same address until the team verifies its own domain.
+- **Visitor receipt.** When `CONTACT_FROM_EMAIL` is set, the visitor also gets a short
+  "we got your message" email (it repeats nothing they typed, so nobody can use the form to send
+  their own text to a stranger). It stays off with the test sender, because Resend would refuse to
+  deliver it. If it fails, the visitor still sees "Message sent" (the team has the message) and the
+  log shows `receipt_failed`.
 - If the key is missing the form answers "not available right now" (code `NOT_CONFIGURED`, 503)
   instead of pretending to send.
 

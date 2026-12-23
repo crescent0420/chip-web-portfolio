@@ -7,7 +7,7 @@ import { router } from './router'
 import './styles/index.css'
 
 // Visitor stats (Vercel Web Analytics: no cookies). Only on the live site, so previews,
-// local runs and the tests never count as visits.
+// local runs and the tests never count as visits. The team's own /admin page is not counted.
 const countVisits = import.meta.env.VITE_VERCEL_ENV === 'production'
 
 createRoot(document.getElementById('root')!).render(
@@ -15,6 +15,6 @@ createRoot(document.getElementById('root')!).render(
     <LanguageProvider>
       <RouterProvider router={router} />
     </LanguageProvider>
-    {countVisits && <Analytics />}
+    {countVisits && <Analytics beforeSend={(event) => (new URL(event.url).pathname.startsWith('/admin') ? null : event)} />}
   </StrictMode>,
 )

@@ -48,6 +48,11 @@ export type ContactDeps = {
    * the Resend account's own inbox.
    */
   sendReceipt?: boolean
+  /**
+   * Keeps the message for the admin inbox (/admin). Null or missing when DATABASE_URL
+   * is not set. With both email and saving on, the visitor sees success when either works.
+   */
+  saveMessage?: ((data: ContactData, receivedAt: Date) => Promise<void>) | null
   log: (entry: LogEntry) => void
   now?: () => Date
 }
@@ -199,20 +204,43 @@ export function createContactHandler(deps: ContactDeps) {
         return finish('RATE_LIMITED', { headers: { 'Retry-After': String(limit.retryAfterSeconds) } })
       }
 
-      if (!deps.sendEmail || !deps.toEmail) return finish('NOT_CONFIGURED')
+      const canEmail = Boolean(deps.sendEmail && deps.toEmail)
+      if (!canEmail && !deps.saveMessage) return finish('NOT_CONFIGURED')
+      const receivedAt = now()
+      const problems: string[] = []
 
-      const result = await deps.sendEmail(buildEmail(data, { fromEmail: deps.fromEmail, to: deps.toEmail, sentAt: now() }))
-      if (!result.ok) return finish('EMAIL_FAILED', undefined, result.errorName)
+      let saved = false
+      if (deps.saveMessage) {
+        try {
+          await deps.saveMessage(data, receivedAt)
+          saved = true
+        } catch (error) {
+          problems.push(`save_failed:${error instanceof Error ? error.name : 'unknown'}`)
+        }
+      }
+      const done = () => finish('SENT', undefined, problems.join(' ') || undefined)
+
+      if (!deps.sendEmail || !deps.toEmail) {
+        return saved ? done() : finish('SERVER_ERROR', undefined, problems.join(' '))
+      }
+
+      const result = await deps.sendEmail(buildEmail(data, { fromEmail: deps.fromEmail, to: deps.toEmail, sentAt: receivedAt }))
+      if (!result.ok) {
+        // Saved for the inbox means the team still gets it, so the visitor sees success.
+        if (!saved) return finish('EMAIL_FAILED', undefined, [result.errorName, ...problems].join(' '))
+        problems.push(`email_failed:${result.errorName}`)
+        return done()
+      }
 
       // The team has the message now, so a failed receipt is only logged, never shown as an error.
       if (deps.sendReceipt) {
         const receipt = await deps
           .sendEmail(buildReceipt(data.email, { fromEmail: deps.fromEmail, teamEmail: deps.toEmail }))
           .catch((error: unknown) => ({ ok: false as const, errorName: error instanceof Error ? error.name : 'unknown' }))
-        if (!receipt.ok) return finish('SENT', undefined, `receipt_failed:${receipt.errorName}`)
+        if (!receipt.ok) problems.push(`receipt_failed:${receipt.errorName}`)
       }
 
-      return finish('SENT')
+      return done()
     } catch (error) {
       // Only the error's type goes in the log, never the request.
       return finish('SERVER_ERROR', undefined, error instanceof Error ? error.name : 'unknown')

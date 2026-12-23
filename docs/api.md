@@ -77,15 +77,15 @@ Every answer is JSON with the same shape (an "envelope"), so the page handles al
 
 | HTTP | `code` | When | What the page shows |
 | --- | --- | --- | --- |
-| 200 | `SENT` | Email handed to Resend. Also returned when the honeypot is filled, but nothing is sent (so bots learn nothing). | Success message, form cleared. |
+| 200 | `SENT` | Email handed to Resend, or saved for the admin inbox, or both (see [admin.md](admin.md) section 5). Also returned when the honeypot is filled, but nothing is sent (so bots learn nothing). | Success message, form cleared. |
 | 400 | `INVALID_JSON` | Body is not valid JSON. | General error. |
 | 400 | `VALIDATION_ERROR` | A field breaks a rule in §2. | Error under each field. |
 | 405 | `METHOD_NOT_ALLOWED` | Any method other than POST. Header `Allow: POST`. | (not reachable from the form) |
 | 413 | `PAYLOAD_TOO_LARGE` | Body over 16 KB. | "Your message is too long." |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | `Content-Type` is not `application/json`. | (not reachable from the form) |
 | 429 | `RATE_LIMITED` | More than 5 messages in one hour from the same IP. Header `Retry-After` (seconds). | "Too many messages, try again later" + the team email. |
-| 502 | `EMAIL_FAILED` | Resend refused or could not be reached. | "Could not send" + the team email as a fallback. |
-| 503 | `NOT_CONFIGURED` | `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing on the server. | Same fallback as 502. |
+| 502 | `EMAIL_FAILED` | Resend refused or could not be reached, and the message could not be saved either. | "Could not send" + the team email as a fallback. |
+| 503 | `NOT_CONFIGURED` | No way to deliver: `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing and no database is connected. | Same fallback as 502. |
 | 500 | `SERVER_ERROR` | Anything unexpected. | Same fallback as 502. |
 
 ## 4. The email the team receives

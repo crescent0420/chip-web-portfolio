@@ -267,7 +267,7 @@ export const en = {
     updated: 'Last updated: 23 December 2026. In short: we only use what you send us to reply to you.',
     formTitle: 'The contact form',
     form: (email: string) =>
-      `When you send the form, your name, email, optional phone number, the service you chose and your message are sent to our team inbox (${email}) by our email provider, Resend. The website itself does not save your message anywhere. We keep the email only as long as we need it to talk with you.`,
+      `When you send the form, your name, email, optional phone number, the service you chose and your message are sent to our team inbox (${email}) by our email provider, Resend. The website also keeps a copy in our database, hosted by Neon, so the team can see and answer every message in one place. Only our team can open it, with a password. We keep messages only as long as we need them to talk with you, then delete them.`,
     statsTitle: 'Visit statistics',
     stats:
       'We count page visits with Vercel Web Analytics to see which pages are useful. It uses no cookies, and the counts are not tied to you or your IP address: it records things like the page, the referring site, the country, the browser and the type of device, and forgets each visit’s session after 24 hours. It cannot follow you across other websites.',

@@ -43,6 +43,8 @@ only lists their names.
 | `CONTACT_TO_EMAIL` | Plain | Production + Preview | `chipsolutions4@gmail.com` |
 | `CONTACT_FROM_EMAIL` | Plain | optional | Only after a domain is verified in Resend, e.g. `CHIP Solutions <hello@your-domain>` |
 | `CONTACT_RECEIPT` | Plain | optional | `off` stops the visitor's "we got your message" email |
+| `DATABASE_URL` | added by Vercel | Production | Set by itself when the Neon database is connected (Storage tab). Turns on saving messages for the admin inbox |
+| `ADMIN_PASSWORD` | Sensitive | Production | The admin inbox password, at least 12 characters (only the team adds it) |
 
 Important rules:
 
@@ -57,7 +59,9 @@ Important rules:
   their own text to a stranger). It stays off with the test sender, because Resend would refuse to
   deliver it. If it fails, the visitor still sees "Message sent" (the team has the message) and the
   log shows `receipt_failed`.
-- If the key is missing the form answers "not available right now" (code `NOT_CONFIGURED`, 503)
+- **Admin inbox.** How to set up the database and password, and how the login works:
+  [admin.md](admin.md).
+- If the key is missing (and no database is connected) the form answers "not available right now" (code `NOT_CONFIGURED`, 503)
   instead of pretending to send.
 
 ## 4. Checking a deployment

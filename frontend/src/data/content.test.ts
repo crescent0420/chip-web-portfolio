@@ -1,10 +1,11 @@
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { site } from '../config/site'
+import { configuredSocialLinks, site, whatsappHref } from '../config/site'
+import { process as steps } from './process'
 import { projects } from './projects'
 import { services } from './services'
-import { team } from './team'
+import { initials, team } from './team'
 
 const publicFile = (path: string) => fileURLToPath(new URL(`../../public${path}`, import.meta.url))
 
@@ -47,6 +48,42 @@ describe('site content', () => {
       expect(p.members.length).toBeGreaterThan(0)
       for (const member of p.members) expect(names.has(member), member).toBe(true)
       expect(p.href).toMatch(/^https:\/\//)
+    }
+  })
+})
+
+describe('how we work', () => {
+  it('has 4 steps, each with a title and text', () => {
+    expect(steps).toHaveLength(4)
+    for (const step of steps) for (const value of Object.values(step)) expect(String(value).trim()).not.toBe('')
+  })
+})
+
+describe('small helpers', () => {
+  it('turns a name into avatar initials', () => {
+    expect(initials('Mugwaneza Parfait')).toBe('MP')
+    expect(initials('Iradukunda Hirwa Divin')).toBe('IH')
+    expect(initials('  omar ')).toBe('O')
+  })
+
+  it('lists only the social links that are set', () => {
+    for (const link of configuredSocialLinks()) expect(link.href).toMatch(/^https:\/\//)
+    const set = Object.values(site.social).filter(Boolean).length
+    expect(configuredSocialLinks()).toHaveLength(set)
+  })
+
+  it('builds a WhatsApp link only when a number is set', () => {
+    // site is read-only in the app; the test changes it for a moment and puts it back.
+    const editable = site as { whatsapp: string | null }
+    const saved = editable.whatsapp
+    try {
+      editable.whatsapp = null
+      expect(whatsappHref('Hi')).toBeNull()
+      editable.whatsapp = '250788000000'
+      expect(whatsappHref()).toBe('https://wa.me/250788000000')
+      expect(whatsappHref('Hi there')).toBe('https://wa.me/250788000000?text=Hi%20there')
+    } finally {
+      editable.whatsapp = saved
     }
   })
 })

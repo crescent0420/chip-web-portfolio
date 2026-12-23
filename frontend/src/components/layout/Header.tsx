@@ -45,7 +45,7 @@ export function Header() {
       <div className="container-x flex h-20 items-center justify-between gap-6">
         <Logo />
         <nav aria-label={t.common.mainNav} className="hidden lg:block">
-          <ul className="flex items-center gap-9 text-[0.95rem] font-medium">
+          <ul className="flex items-center gap-6 whitespace-nowrap text-[0.95rem] font-medium xl:gap-9">
             {mainNav.map((item) => (
               <li key={item.to}>
                 <NavLink to={item.to} className="link-u">
@@ -56,9 +56,9 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-        <LanguageSwitch className="hidden lg:inline-flex" />
+        <LanguageSwitch />
         <ThemeToggle />
-        <Link to={primaryCta.to} className="btn btn-primary hidden xl:inline-flex">
+        <Link to={primaryCta.to} className="btn btn-primary hidden lg:inline-flex">
           {t.common.cta} <ArrowRight />
         </Link>
         <button
@@ -93,8 +93,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <LanguageSwitch className="mt-8" />
-          <Link to={primaryCta.to} className="btn btn-primary mt-8 w-full">
+          <Link to={primaryCta.to} className="btn btn-primary mt-10 w-full">
             {t.common.cta} <ArrowRight />
           </Link>
           <p className="mt-8 text-muted">

@@ -181,10 +181,15 @@
 
   /* Testimonial carousel (shown only once real testimonials exist) */
   /* Language switch (EN / FR / RW) */
-  .lang-switch { display: inline-flex; border: 1px solid var(--color-line); border-radius: 999px; padding: .2rem; gap: .1rem; }
-  .lang-switch button { min-width: 2.4rem; height: 2.2rem; border-radius: 999px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--color-muted); transition: background-color .2s, color .2s; }
-  .lang-switch button:hover { color: var(--color-ink); }
-  .lang-switch button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+  /* Language dropdown in the header (components/ui/LanguageSwitch.tsx) */
+  .lang-select { position: relative; display: inline-flex; align-items: center; height: 2.75rem; border: 1px solid var(--color-line); border-radius: 999px; transition: border-color .2s; }
+  .lang-select:hover, .lang-select:focus-within { border-color: var(--color-ink); }
+  .lang-select select { appearance: none; height: 100%; padding: 0 2.1rem 0 2.35rem; border-radius: 999px; background: transparent; color: var(--color-ink); font-size: .9rem; font-weight: 500; cursor: pointer; }
+  .lang-select select:focus-visible { outline: 2px solid var(--color-gold-700); outline-offset: 2px; }
+  .lang-select option { background: var(--color-paper); color: var(--color-ink); }
+  .lang-select__globe, .lang-select__chevron { position: absolute; pointer-events: none; color: var(--color-muted); }
+  .lang-select__globe { left: .85rem; width: 1.05rem; height: 1.05rem; }
+  .lang-select__chevron { right: .85rem; width: .75rem; height: .75rem; }
 
   /* Light / dark switch in the header */
   .theme-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); transition: border-color .2s, background-color .2s; }

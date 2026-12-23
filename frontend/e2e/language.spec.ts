@@ -1,11 +1,11 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-/** The switch is in the header on wide screens and inside the menu on phones. */
+/** The language dropdown is in the header on wide screens and inside the menu on phones. */
 async function chooseLanguage(page: Page, name: string) {
-  const button = page.getByRole('button', { name: new RegExp(name) }).locator('visible=true').first()
-  if (!(await button.isVisible())) await page.getByRole('button', { name: /menu/i }).first().click()
-  await button.click()
+  const dropdown = page.getByRole('combobox', { name: /Language|Langue|Ururimi/ }).locator('visible=true').first()
+  if (!(await dropdown.isVisible())) await page.getByRole('button', { name: /menu/i }).first().click()
+  await dropdown.selectOption({ label: name })
 }
 
 test.describe('languages', () => {

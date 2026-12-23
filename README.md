@@ -46,7 +46,7 @@ A value set to `null` (for example a social link), or an empty `phones` list, is
 
 ### Languages
 
-The site speaks English, French and Kinyarwanda (EN / FR / RW switch in the header and the phone menu).
+The site speaks English, French and Kinyarwanda (a language dropdown in the header and the phone menu).
 A first visit follows the browser's language; a choice is remembered in the browser. Page addresses are
 the same in every language. Names, roles, bios and project names are not translated.
 

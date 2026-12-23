@@ -1,1 +1,70 @@
-# chip-web-portfolio
+# CHIP Solutions website
+
+The website of **CHIP Solutions**, a team of four in Kigali offering IT support, web and mobile
+development, custom software, data work and IT consulting.
+
+**Live:** https://chip-solutions.vercel.app
+
+The design is adapted from the MIT-licensed Freeframe "Agency" template, see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## How it is built
+
+| Part | What |
+| --- | --- |
+| Pages | Vite 8, React 19, React Router 8, Tailwind CSS 4, TypeScript (`frontend/src`) |
+| Contact form | One Vercel serverless function, `frontend/api/contact.ts`, that emails the team through Resend. No database. |
+| Hosting | Vercel (project root: `frontend/`). Every merge to `main` goes live by itself. |
+
+Design documents: [requirements](docs/requirements.md), [contact API](docs/api.md).
+
+## Run it on your computer
+
+Needs Node.js 22 or newer.
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173 (the contact form needs Vercel, see below)
+```
+
+## Change the content
+
+All text lives in small TypeScript files, so no code changes are needed for content:
+
+| File | What it holds |
+| --- | --- |
+| `src/config/site.ts` | Company name, email, city, phone/WhatsApp, social links |
+| `src/data/services.ts` | The 6 services (keep each `id` stable: links use it) |
+| `src/data/team.ts` | Team members: role, bio, links, photo (`public/team/`) |
+| `src/data/projects.ts` | Team projects on the Work page (pictures in `public/work/`) |
+| `src/data/process.ts` | "How we work" steps |
+
+A value set to `null` (for example `phone`) is simply not shown.
+
+## Checks and tests
+
+```bash
+npm run typecheck   # TypeScript
+npm run lint        # oxlint
+npm test            # unit tests (Vitest): contact API, rules, rate limit, content
+npm run build       # production build into dist/
+npm run test:e2e    # browser tests (Playwright) against the build: run `npm run build` first
+```
+
+The browser tests open every page on a desktop and a phone screen, check accessibility with
+axe (WCAG 2.1 AA), the menus, the links and the contact form. They replace `/api/contact` with
+fake answers, so they never send a real email. First time only: `npx playwright install chromium`.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs all of the above on every pull request.
+
+## Contact form settings (Vercel → Settings → Environment Variables)
+
+| Name | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key (type Secret, Production + Preview) |
+| `CONTACT_TO_EMAIL` | The team inbox |
+| `CONTACT_FROM_EMAIL` | Optional, only after a domain is verified in Resend |
+
+Never commit real keys; `frontend/.env.example` lists the names. After changing a variable,
+the next merge (or a redeploy of the **latest** deployment) picks it up.

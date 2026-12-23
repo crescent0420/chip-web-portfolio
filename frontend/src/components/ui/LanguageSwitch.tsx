@@ -1,25 +1,28 @@
-import { langCodes, languages, useLanguage } from '../../i18n'
+import { langCodes, languages, useLanguage, type Lang } from '../../i18n'
 
 /**
- * EN / FR / RW buttons. Each is named "FR, Français": the visible letters first (so voice
- * control users can say what they see), then the language's own name for screen readers.
+ * Language dropdown. A real <select>, so it works with the keyboard, screen readers and
+ * the phone's own picker without extra code. Each choice is written in its own language.
  */
 export function LanguageSwitch({ className = '' }: { className?: string }) {
   const { lang, t, setLang } = useLanguage()
   return (
-    <div role="group" aria-label={t.lang.switchLabel} className={`lang-switch ${className}`}>
-      {langCodes.map((code) => (
-        <button
-          key={code}
-          type="button"
-          lang={code}
-          aria-label={`${languages[code].lang.short}, ${languages[code].lang.name}`}
-          aria-pressed={code === lang}
-          onClick={() => setLang(code)}
-        >
-          {languages[code].lang.short}
-        </button>
-      ))}
-    </div>
+    <label className={`lang-select ${className}`}>
+      <svg className="lang-select__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+      </svg>
+      <span className="sr-only">{t.lang.switchLabel}</span>
+      <select value={lang} onChange={(event) => setLang(event.target.value as Lang)}>
+        {langCodes.map((code) => (
+          <option key={code} value={code} lang={code}>
+            {languages[code].lang.name}
+          </option>
+        ))}
+      </select>
+      <svg className="lang-select__chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="m3 4.5 3 3 3-3" />
+      </svg>
+    </label>
   )
 }

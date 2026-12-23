@@ -9,6 +9,8 @@ export type TeamMember = {
   /** Empty until the member sends it. */
   role: string
   bio: string
+  /** Square photo in public/team/, at least 320 x 320. Initials are shown without one. */
+  photo?: string
   links: TeamLink[]
 }
 
@@ -27,9 +29,11 @@ export const team: TeamMember[] = [
     name: 'Ishimwe Crescent',
     role: 'Full-Stack & Mobile Developer',
     bio: 'IT student at the University of Rwanda who turns everyday problems into working web and mobile apps, from Spring Boot APIs to Flutter.',
+    photo: '/team/ishimwe-crescent.jpg',
     links: [
       { label: 'Portfolio', href: 'https://v0-ishimwe-crescent.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/crescent0420' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ishimwe-crescent/' },
     ],
   },
   {

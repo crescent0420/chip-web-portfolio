@@ -7,11 +7,14 @@ const statusStyle: Record<Project['status'], string> = {
   'In progress': 'border border-ink text-ink',
 }
 
-export function ProjectCard({ project, headingLevel = 'h3' }: { project: Project; headingLevel?: 'h2' | 'h3' }) {
+export function ProjectCard({ project, headingLevel = 'h3', full = false }: { project: Project; headingLevel?: 'h2' | 'h3'; full?: boolean }) {
   const Heading = headingLevel
+  const SubHeading = headingLevel === 'h2' ? 'h3' : 'h4'
   const live = project.links[0]
+  const study = full ? project.caseStudy : undefined
 
   return (
+    <div>
     <article className="case-card reveal grid gap-8 md:grid-cols-12 md:items-center" aria-labelledby={`project-${project.id}`}>
       <div className="case-media aspect-[16/10] md:col-span-7">
         {project.image ? (
@@ -56,5 +59,26 @@ export function ProjectCard({ project, headingLevel = 'h3' }: { project: Project
         )}
       </div>
     </article>
+    {study && (
+      <div role="region" className="reveal mt-12 grid gap-10 rounded-[1.25rem] border border-line p-8 md:grid-cols-3 md:p-10" aria-label={`${project.name} case study`}>
+        <section>
+          <SubHeading className="eyebrow text-gold-800">The problem</SubHeading>
+          <p className="mt-4 leading-relaxed">{study.problem}</p>
+        </section>
+        <section>
+          <SubHeading className="eyebrow text-gold-800">What we did</SubHeading>
+          <ul className="mt-4 grid gap-3 leading-relaxed">
+            {study.approach.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+        <section>
+          <SubHeading className="eyebrow text-gold-800">The result</SubHeading>
+          <ul className="mt-4 grid gap-3 leading-relaxed">
+            {study.result.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+    )}
+    </div>
   )
 }

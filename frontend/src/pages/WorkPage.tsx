@@ -24,14 +24,14 @@ export function WorkPage() {
 
       <section className="container-x grid gap-24 pb-24 md:pb-32" aria-label="Team projects">
         {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} headingLevel="h2" />
+          <ProjectCard key={project.id} project={project} headingLevel="h2" full />
         ))}
       </section>
 
       <section className="bg-paper-2 py-24 md:py-32" aria-labelledby="own-work">
         <div className="container-x">
           <SectionIntro id="own-work" eyebrow="Our own work" title="Each of us, individually.">
-            Every member also builds on their own. Here is some of it, with links so you can check it yourself.
+            Every member also builds on their own. Open any project to see it for yourself.
           </SectionIntro>
           <div className="mt-14 grid gap-16">
             {members.map((member) => {
@@ -50,22 +50,17 @@ export function WorkPage() {
                       </a>
                     )}
                   </div>
-                  <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className="mt-5 flex flex-wrap gap-3">
                     {member.work!.map((item) => (
-                      <li key={item.title} className="reveal flex flex-col rounded-[1.25rem] border border-line bg-paper p-6">
-                        <h4 className="font-display text-lg font-semibold tracking-tight">{item.title}</h4>
-                        <p className="mt-2 leading-relaxed text-muted">{item.description}</p>
-                        {item.tech && (
-                          <p className="mt-3 text-sm text-muted">
-                            <span className="sr-only">Built with: </span>
-                            {item.tech.join(' · ')}
-                          </p>
-                        )}
-                        {item.link && (
-                          <a className="link-u mt-auto inline-flex items-center gap-1 self-start pt-5 text-sm font-medium" href={item.link.href} target="_blank" rel="noopener noreferrer">
-                            {item.link.label} <ArrowUpRight size={13} />
-                            <span className="sr-only">: {item.title} (opens in a new tab)</span>
+                      <li key={item.title} className="reveal">
+                        {item.link ? (
+                          <a className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-2.5 font-medium transition-colors hover:border-ink"
+                            href={item.link.href} target="_blank" rel="noopener noreferrer">
+                            {item.title} <ArrowUpRight size={13} />
+                            <span className="sr-only">({item.link.label}, opens in a new tab)</span>
                           </a>
+                        ) : (
+                          <span className="inline-flex rounded-full border border-line bg-paper px-5 py-2.5 font-medium">{item.title}</span>
                         )}
                       </li>
                     ))}

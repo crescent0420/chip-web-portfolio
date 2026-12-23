@@ -81,6 +81,16 @@ test.describe('content', () => {
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
   })
 
+  test('Inzira has a full case study on the Work page only', async ({ page }) => {
+    await page.goto('/work')
+    const study = page.getByRole('region', { name: 'Inzira case study' })
+    for (const heading of ['The problem', 'What we did', 'The result']) {
+      await expect(study.getByRole('heading', { name: heading })).toBeVisible()
+    }
+    await page.goto('/')
+    await expect(page.getByRole('region', { name: 'Inzira case study' })).toHaveCount(0)
+  })
+
   test('“Our own work” lists each member’s projects with links as proof', async ({ page }) => {
     await page.goto('/work')
     const crescent = page.getByRole('region', { name: 'Ishimwe Crescent’s work' })
@@ -88,10 +98,11 @@ test.describe('content', () => {
     await expect(crescent.getByRole('link', { name: /Simba Supermarket/ })).toHaveAttribute('href', 'https://simba-supermarket-sepia.vercel.app')
     const parfait = page.getByRole('region', { name: 'Mugwaneza Parfait’s work' })
     await expect(parfait.getByRole('link', { name: /Portfolio/ })).toHaveAttribute('href', 'https://mugwaneza-parfait-portfolio.vercel.app/')
-    await expect(parfait.getByRole('heading', { level: 4 })).toHaveText(['ReelHaven', 'Ishurio', 'Zener ID'])
+    await expect(parfait.getByRole('listitem')).toContainText(['ReelHaven', 'Ishurio', 'Zener ID'])
+    await expect(parfait.getByRole('link', { name: /Zener ID/ })).toHaveAttribute('href', 'https://github.com/Parfai27/Zener-ID')
     const divin = page.getByRole('region', { name: 'Iradukunda Hirwa Divin’s work' })
-    await expect(divin.getByRole('heading', { name: 'Distributed SSH Blocklist' })).toBeVisible()
-    await expect(divin.getByRole('link', { name: /Résumé/ })).toHaveAttribute('href', /Hirwa_Divin_Resume\.pdf$/)
+    await expect(divin.getByRole('link', { name: /Distributed SSH Blocklist/ })).toHaveAttribute('href', /Hirwa_Divin_Resume\.pdf$/)
+    await expect(divin.getByText('Hack The Box Academy')).toBeVisible()
     // Omar has not listed any work yet, so he gets no empty block
     await expect(page.getByRole('region', { name: /Hategekimana Omar/ })).toHaveCount(0)
   })

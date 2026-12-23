@@ -34,7 +34,7 @@ export const rw: Dict = {
 
   home: {
     eyebrow: 'Itsinda ritanga serivisi z’ikoranabuhanga',
-    headline: ['Ikoranabuhanga rifatika', 'ku bibazo', 'ufite koko.'],
+    headline: ['Ikoranabuhanga rifatika', 'ku bibazo', 'ufite.'],
     intro: (company) =>
       `${company} ni itsinda ry’abantu bane rikora imbuga za interineti, porogaramu za telefone na porogaramu zihariye, kandi rigafasha mudasobwa n’izindi sisitemu gukora neza, ku bantu n’imiryango yo mu Rwanda.`,
     builtFor: 'Twubakira',

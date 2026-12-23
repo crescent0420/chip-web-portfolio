@@ -49,7 +49,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="on-dark mt-10 bg-ink py-7 text-white md:mt-16" aria-label="What we do">
+      <section className="on-dark mt-10 bg-navy py-7 text-white md:mt-16" aria-label="What we do">
         <div className="marquee">
           <div className="marquee__track font-display text-[clamp(2rem,5vw,4.2rem)] font-semibold tracking-tight" aria-hidden="true">
             {[0, 1].map((copy) => (

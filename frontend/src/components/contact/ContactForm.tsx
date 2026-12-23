@@ -162,7 +162,7 @@ export function ContactForm({ initialService = '' }: { initialService?: string }
 
       <div aria-live="polite">
         {status.kind === 'error' && (
-          <p className="rounded-xl border border-[#b42318] p-4 text-[#b42318]" role="alert">
+          <p className="rounded-xl border border-danger p-4 text-danger" role="alert">
             {status.message}{' '}
             {status.showEmail && (
               <>

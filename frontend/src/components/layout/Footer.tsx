@@ -13,7 +13,7 @@ export function Footer() {
   const showCta = useLocation().pathname !== '/contact'
 
   return (
-    <footer className="on-dark bg-ink text-white">
+    <footer className="on-dark bg-navy text-white">
       <div className="container-x pt-24 pb-10">
         {showCta && (
         <div className="grid gap-12 border-b border-white/15 pb-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">

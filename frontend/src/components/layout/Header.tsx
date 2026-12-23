@@ -4,6 +4,7 @@ import { mainNav, primaryCta, site } from '../../config/site'
 import { useScrolledPast } from '../../hooks/useScrolledPast'
 import { Logo } from '../brand/Logo'
 import { ArrowRight } from '../ui/Arrows'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 export function Header() {
   const scrolled = useScrolledPast(12)
@@ -51,6 +52,8 @@ export function Header() {
             ))}
           </ul>
         </nav>
+        <div className="flex items-center gap-3">
+        <ThemeToggle />
         <Link to={primaryCta.to} className="btn btn-primary hidden lg:inline-flex">
           {primaryCta.label} <ArrowRight />
         </Link>
@@ -66,6 +69,7 @@ export function Header() {
           <span></span>
           <span></span>
         </button>
+        </div>
       </div>
 
       <div ref={menu} id="mobile-menu" className="fixed inset-x-0 top-20 bottom-0 overflow-y-auto bg-paper lg:hidden" hidden={!menuOpen}>

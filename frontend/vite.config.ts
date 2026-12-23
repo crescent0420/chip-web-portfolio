@@ -14,7 +14,9 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/lib/**/*.ts', 'src/data/**/*.ts', 'src/config/**/*.ts'],
-      exclude: ['**/*.test.ts'],
+      // theme.ts only runs in a browser (it reads the page and the device setting):
+      // e2e/theme.spec.ts tests it there.
+      exclude: ['**/*.test.ts', 'src/lib/theme.ts'],
       reporter: ['text', 'json-summary'],
       // CI fails if coverage drops below these.
       thresholds: { lines: 95, functions: 90, branches: 85, statements: 95 },

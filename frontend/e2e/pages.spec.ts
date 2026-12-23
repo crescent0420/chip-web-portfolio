@@ -24,12 +24,15 @@ test.describe('every page', () => {
       expect(errors).toEqual([])
     })
 
-    test(`${page.path} passes WCAG 2.1 AA checks (axe)`, async ({ page: p }) => {
-      await p.emulateMedia({ reducedMotion: 'reduce' })
-      await p.goto(page.path)
-      const results = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
-      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([])
-    })
+    for (const colorScheme of ['light', 'dark'] as const) {
+      test(`${page.path} passes WCAG 2.1 AA checks (axe) in ${colorScheme} mode`, async ({ page: p }) => {
+        await p.emulateMedia({ reducedMotion: 'reduce', colorScheme })
+        await p.goto(page.path)
+        await expect(p.locator('html')).toHaveAttribute('data-theme', colorScheme)
+        const results = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+        expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([])
+      })
+    }
   }
 
   test('no placeholder text is left anywhere', async ({ page }) => {

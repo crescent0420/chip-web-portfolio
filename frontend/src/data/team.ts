@@ -4,6 +4,12 @@
  */
 export type TeamLink = { label: 'GitHub' | 'LinkedIn' | 'Portfolio' | 'Résumé'; href: string }
 
+/** A member's own project, listed by name, with a link where one exists. */
+export type WorkItem = {
+  title: string
+  link?: { label: 'Live site' | 'Source' | 'Résumé'; href: string }
+}
+
 export type TeamMember = {
   name: string
   /** Empty until the member sends it. */
@@ -12,6 +18,8 @@ export type TeamMember = {
   /** Square photo in public/team/, at least 320 x 320. Initials are shown without one. */
   photo?: string
   links: TeamLink[]
+  /** Their own projects, shown on the Work page. */
+  work?: WorkItem[]
 }
 
 // Listed in the order that spells C.H.I.P: Crescent, Hategekimana, Iradukunda, Parfait.
@@ -26,10 +34,25 @@ export const team: TeamMember[] = [
       { label: 'GitHub', href: 'https://github.com/crescent0420' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ishimwe-crescent/' },
     ],
+    work: [
+      {
+        title: 'Simba Supermarket',
+        link: { label: 'Live site', href: 'https://simba-supermarket-sepia.vercel.app' },
+      },
+      {
+        title: 'Isango',
+        link: { label: 'Live site', href: 'https://isango-app-3d075.web.app' },
+      },
+      {
+        title: 'DreamHome',
+        link: { label: 'Live site', href: 'https://dreamhome-qdin.onrender.com' },
+      },
+    ],
   },
   {
     name: 'Hategekimana Omar',
-    role: '',
+    // Temporary role chosen by Crescent's request (23 Dec 2026); Omar will send his own.
+    role: 'Software Developer',
     bio: '',
     links: [],
   },
@@ -41,6 +64,15 @@ export const team: TeamMember[] = [
       { label: 'Résumé', href: 'https://github.com/HirwaDivin1/HirwaDivin1/blob/main/Hirwa_Divin_Resume.pdf' },
       { label: 'GitHub', href: 'https://github.com/HirwaDivin1' },
     ],
+    work: [
+      {
+        title: 'Distributed SSH Blocklist',
+        link: { label: 'Résumé', href: 'https://github.com/HirwaDivin1/HirwaDivin1/blob/main/Hirwa_Divin_Resume.pdf' },
+      },
+      { title: 'BYTE website API' },
+      { title: 'Employee work-time tracker' },
+      { title: 'Hack The Box Academy' },
+    ],
   },
   {
     name: 'Mugwaneza Parfait',
@@ -50,6 +82,20 @@ export const team: TeamMember[] = [
       { label: 'Portfolio', href: 'https://mugwaneza-parfait-portfolio.vercel.app/' },
       { label: 'GitHub', href: 'https://github.com/Parfai27' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mugwaneza-parfait/' },
+    ],
+    work: [
+      {
+        title: 'ReelHaven',
+        link: { label: 'Live site', href: 'https://reelhaven-bice.vercel.app/' },
+      },
+      {
+        title: 'Ishurio',
+        link: { label: 'Live site', href: 'https://ishurio.vercel.app/' },
+      },
+      {
+        title: 'Zener ID',
+        link: { label: 'Source', href: 'https://github.com/Parfai27/Zener-ID' },
+      },
     ],
   },
 ]

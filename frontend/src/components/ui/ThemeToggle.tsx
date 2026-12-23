@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { useT } from '../../i18n'
 import { applyTheme, currentTheme, deviceTheme, storedTheme, type Theme } from '../../lib/theme'
 
 /** Switches between light and dark. Until the visitor picks one, it follows the device. */
 export function ThemeToggle({ className = '' }: { className?: string }) {
   const [theme, setTheme] = useState<Theme>(currentTheme)
+  const t = useT()
 
   useEffect(() => {
     applyTheme(currentTheme()) // keeps the browser bar colour in step
@@ -23,7 +25,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     <button
       type="button"
       className={`theme-toggle ${className}`}
-      aria-label={`Switch to ${next} mode`}
+      aria-label={next === 'dark' ? t.common.toDark : t.common.toLight}
       onClick={() => {
         applyTheme(next, true)
         setTheme(next)

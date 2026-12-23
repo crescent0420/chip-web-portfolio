@@ -36,12 +36,22 @@ All text lives in small TypeScript files, so no code changes are needed for cont
 | File | What it holds |
 | --- | --- |
 | `src/config/site.ts` | Company name, email, city, phone/WhatsApp, social links |
-| `src/data/services.ts` | The 6 services (keep each `id` stable: links use it) |
+| `src/i18n/en.ts` | Every sentence on the site in English: pages, services, the Inzira case study, "How we work", form messages |
+| `src/i18n/fr.ts`, `src/i18n/rw.ts` | The same texts in French and Kinyarwanda |
+| `src/data/services.ts` | The order of the services (keep each `id` stable: links use it) |
 | `src/data/team.ts` | Team members: role, bio, links, photo (`public/team/`) |
-| `src/data/projects.ts` | Team projects on the Work page (pictures in `public/work/`) |
-| `src/data/process.ts` | "How we work" steps |
+| `src/data/projects.ts` | Team projects: facts like links, year and tech (pictures in `public/work/`) |
 
 A value set to `null` (for example `phone`) is simply not shown.
+
+### Languages
+
+The site speaks English, French and Kinyarwanda (EN / FR / RW switch in the header and the phone menu).
+A first visit follows the browser's language; a choice is remembered in the browser. Page addresses are
+the same in every language. Names, roles, bios and project names are not translated.
+
+To change a sentence, change it in all three files. A unit test fails if a language misses a text that
+English has, or leaves one empty, so nothing can be forgotten. Emails to the team stay in English.
 
 ## Checks and tests
 

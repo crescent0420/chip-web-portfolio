@@ -4,9 +4,12 @@ import { mainNav, primaryCta, site } from '../../config/site'
 import { useScrolledPast } from '../../hooks/useScrolledPast'
 import { Logo } from '../brand/Logo'
 import { ArrowRight } from '../ui/Arrows'
+import { LanguageSwitch } from '../ui/LanguageSwitch'
 import { ThemeToggle } from '../ui/ThemeToggle'
+import { useT } from '../../i18n'
 
 export function Header() {
+  const t = useT()
   const scrolled = useScrolledPast(12)
   const { pathname } = useLocation()
   // The menu remembers the page it was opened on, so any navigation closes it.
@@ -41,21 +44,22 @@ export function Header() {
     <header className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled || menuOpen ? 'is-scrolled' : ''}`}>
       <div className="container-x flex h-20 items-center justify-between gap-6">
         <Logo />
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label={t.common.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-9 text-[0.95rem] font-medium">
             {mainNav.map((item) => (
               <li key={item.to}>
                 <NavLink to={item.to} className="link-u">
-                  {item.label}
+                  {t.common.nav[item.key]}
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-3">
+        <LanguageSwitch className="hidden lg:inline-flex" />
         <ThemeToggle />
-        <Link to={primaryCta.to} className="btn btn-primary hidden lg:inline-flex">
-          {primaryCta.label} <ArrowRight />
+        <Link to={primaryCta.to} className="btn btn-primary hidden xl:inline-flex">
+          {t.common.cta} <ArrowRight />
         </Link>
         <button
           ref={menuButton}
@@ -63,7 +67,7 @@ export function Header() {
           className="menu-btn -mr-2 flex size-11 flex-col items-center justify-center gap-[6px] lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? t.common.closeMenu : t.common.openMenu}
           onClick={() => setOpenOn(menuOpen ? null : pathname)}
         >
           <span></span>
@@ -73,7 +77,7 @@ export function Header() {
       </div>
 
       <div ref={menu} id="mobile-menu" className="fixed inset-x-0 top-20 bottom-0 overflow-y-auto bg-paper lg:hidden" hidden={!menuOpen}>
-        <nav aria-label="Mobile" className="container-x pt-4 pb-10">
+        <nav aria-label={t.common.mobileNav} className="container-x pt-4 pb-10">
           <ul>
             {mainNav.map((item, i) => (
               <li key={item.to}>
@@ -81,7 +85,7 @@ export function Header() {
                   to={item.to}
                   className="flex items-baseline justify-between border-b border-line py-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl"
                 >
-                  {item.label}
+                  {t.common.nav[item.key]}
                   <span className="eyebrow text-muted" aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -89,11 +93,12 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Link to={primaryCta.to} className="btn btn-primary mt-10 w-full">
-            {primaryCta.label} <ArrowRight />
+          <LanguageSwitch className="mt-8" />
+          <Link to={primaryCta.to} className="btn btn-primary mt-8 w-full">
+            {t.common.cta} <ArrowRight />
           </Link>
           <p className="mt-8 text-muted">
-            Email us:{' '}
+            {t.common.emailUs}{' '}
             <a className="text-ink underline" href={`mailto:${site.email}`}>
               {site.email}
             </a>

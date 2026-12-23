@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { configuredSocialLinks, site, whatsappHref } from '../config/site'
-import { process as steps } from './process'
+import { en } from '../i18n/en'
 import { projects } from './projects'
 import { services } from './services'
 import { initials, team } from './team'
@@ -39,7 +39,7 @@ describe('site content', () => {
 
   it('only points to photos and pictures that exist', () => {
     for (const m of team) if (m.photo) expect(existsSync(publicFile(m.photo)), m.photo).toBe(true)
-    for (const p of projects) if (p.image) expect(existsSync(publicFile(p.image.src)), p.image.src).toBe(true)
+    for (const p of projects) if (p.image) expect(existsSync(publicFile(p.image)), p.image).toBe(true)
   })
 
   it('credits each project to real team members', () => {
@@ -47,13 +47,14 @@ describe('site content', () => {
     for (const p of projects) {
       expect(p.members.length).toBeGreaterThan(0)
       for (const member of p.members) expect(names.has(member), member).toBe(true)
-      for (const link of p.links) expect(link.href).toMatch(/^https:\/\//)
+      expect(p.href).toMatch(/^https:\/\//)
     }
   })
 })
 
 describe('how we work', () => {
   it('has 4 steps, each with a title and text', () => {
+    const steps = en.process
     expect(steps).toHaveLength(4)
     for (const step of steps) for (const value of Object.values(step)) expect(String(value).trim()).not.toBe('')
   })

@@ -3,10 +3,12 @@ import { configuredSocialLinks, mainNav, primaryCta, site, whatsappHref } from '
 import { services } from '../../data/services'
 import { Logo } from '../brand/Logo'
 import { ArrowRight } from '../ui/Arrows'
+import { useT } from '../../i18n'
 
 const year = new Date().getFullYear()
 
 export function Footer() {
+  const t = useT()
   const socials = configuredSocialLinks()
   const whatsapp = whatsappHref()
   // The contact page already is the call to action.
@@ -18,15 +20,15 @@ export function Footer() {
         {showCta && (
         <div className="grid gap-12 border-b border-white/15 pb-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <p className="eyebrow text-gold-300">Have a problem worth solving?</p>
-            <p className="display-lg mt-5 text-[clamp(2.6rem,7vw,6rem)]">Let&rsquo;s talk about what you need.</p>
+            <p className="eyebrow text-gold-300">{t.footer.eyebrow}</p>
+            <p className="display-lg mt-5 text-[clamp(2.6rem,7vw,6rem)]">{t.footer.big}</p>
           </div>
           <div className="flex flex-col items-start gap-5 lg:items-end">
             <a href={`mailto:${site.email}`} className="link-u font-display text-2xl font-semibold sm:text-3xl">
               {site.email}
             </a>
             <Link to={primaryCta.to} className="btn btn-gold">
-              {primaryCta.label} <ArrowRight />
+              {t.common.cta} <ArrowRight />
             </Link>
           </div>
         </div>
@@ -36,29 +38,29 @@ export function Footer() {
           <div>
             <Logo tone="dark" showTagline />
             <p className="mt-5 max-w-xs text-white/70">
-              A growing technology team in Rwanda, using software and IT to solve practical problems.
+              {t.footer.blurb}
             </p>
           </div>
           <div>
-            <h2 className="eyebrow text-white/60">Explore</h2>
+            <h2 className="eyebrow text-white/60">{t.footer.explore}</h2>
             <ul className="mt-4 grid gap-2.5">
-              <li><Link className="link-u" to="/">Home</Link></li>
+              <li><Link className="link-u" to="/">{t.common.nav.home}</Link></li>
               {mainNav.map((item) => (
-                <li key={item.to}><Link className="link-u" to={item.to}>{item.label}</Link></li>
+                <li key={item.to}><Link className="link-u" to={item.to}>{t.common.nav[item.key]}</Link></li>
               ))}
-              <li><Link className="link-u" to="/privacy">Privacy</Link></li>
+              <li><Link className="link-u" to="/privacy">{t.common.nav.privacy}</Link></li>
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow text-white/60">Services</h2>
+            <h2 className="eyebrow text-white/60">{t.footer.services}</h2>
             <ul className="mt-4 grid gap-2.5">
               {services.map((service) => (
-                <li key={service.id}><Link className="link-u" to={`/services#${service.id}`}>{service.title}</Link></li>
+                <li key={service.id}><Link className="link-u" to={`/services#${service.id}`}>{t.services.items[service.id].title}</Link></li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow text-white/60">Contact</h2>
+            <h2 className="eyebrow text-white/60">{t.footer.contact}</h2>
             <ul className="mt-4 grid gap-2.5">
               <li><a className="link-u" href={`mailto:${site.email}`}>{site.email}</a></li>
               {site.phone && <li><a className="link-u" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
@@ -74,8 +76,8 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-8 text-sm text-white/60">
-          <p>&copy; {year} {site.fullName}. All rights reserved.</p>
-          <a href="#main" className="link-u" data-back-to-top-link>Back to top &uarr;</a>
+          <p>{t.footer.rights(year, site.fullName)}</p>
+          <a href="#main" className="link-u" data-back-to-top-link>{t.common.backToTop} &uarr;</a>
         </div>
       </div>
     </footer>

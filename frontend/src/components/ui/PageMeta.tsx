@@ -1,4 +1,5 @@
 import { site } from '../../config/site'
+import { useT } from '../../i18n'
 
 type PageMetaProps = {
   /** Page title without the company name; omit on the home page. */
@@ -9,8 +10,10 @@ type PageMetaProps = {
 }
 
 /** Per-page <title> and meta tags. React 19 hoists these into <head>. */
-export function PageMeta({ title, description = site.description, path = '/' }: PageMetaProps) {
-  const fullTitle = title ? `${title} — ${site.fullName}` : `${site.fullName} — Practical technology for real problems`
+export function PageMeta({ title, description, path = '/' }: PageMetaProps) {
+  const t = useT()
+  description ??= t.meta.description
+  const fullTitle = title ? `${title} — ${site.fullName}` : `${site.fullName} — ${t.meta.tagline}`
   const canonical = site.url ? `${site.url}${path === '/' ? '' : path}` : null
 
   return (

@@ -191,7 +191,6 @@ export const rw: Dict = {
     email: 'Imeri',
     phone: 'Telefone',
     whatsapp: 'WhatsApp',
-    messageUs: 'Twandikire',
     basedIn: 'Dukorera',
   },
 

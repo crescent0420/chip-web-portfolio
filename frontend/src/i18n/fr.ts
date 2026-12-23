@@ -191,7 +191,6 @@ export const fr: Dict = {
     email: 'E-mail',
     phone: 'Téléphone',
     whatsapp: 'WhatsApp',
-    messageUs: 'Écrivez-nous',
     basedIn: 'Basés à',
   },
 

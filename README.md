@@ -35,14 +35,14 @@ All text lives in small TypeScript files, so no code changes are needed for cont
 
 | File | What it holds |
 | --- | --- |
-| `src/config/site.ts` | Company name, email, city, phone/WhatsApp, social links |
+| `src/config/site.ts` | Company name, email, city, phone numbers (with WhatsApp), social links |
 | `src/i18n/en.ts` | Every sentence on the site in English: pages, services, the Inzira case study, "How we work", form messages |
 | `src/i18n/fr.ts`, `src/i18n/rw.ts` | The same texts in French and Kinyarwanda |
 | `src/data/services.ts` | The order of the services (keep each `id` stable: links use it) |
 | `src/data/team.ts` | Team members: role, bio, links, photo (`public/team/`) |
 | `src/data/projects.ts` | Team projects: facts like links, year and tech (pictures in `public/work/`) |
 
-A value set to `null` (for example `phone`) is simply not shown.
+A value set to `null` (for example a social link), or an empty `phones` list, is simply not shown. Each phone number can have `whatsapp: true` to add a WhatsApp link.
 
 ### Languages
 

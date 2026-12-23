@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { configuredSocialLinks, site, whatsappHref } from '../config/site'
+import { configuredSocialLinks, site, telHref, whatsappHref } from '../config/site'
 import { en } from '../i18n/en'
 import { projects } from './projects'
 import { services } from './services'
@@ -11,7 +11,7 @@ const publicFile = (path: string) => fileURLToPath(new URL(`../../public${path}`
 
 describe('site content', () => {
   it('has no placeholders in the company details', () => {
-    expect(JSON.stringify(site)).not.toMatch(/\[|TODO|example/i)
+    expect(JSON.stringify(site)).not.toMatch(/\[[a-z]|TODO|example/i) // "[City]"-style gaps
     expect(site.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/)
     expect(site.url).toMatch(/^https:\/\/[^/]+$/)
   })
@@ -67,24 +67,19 @@ describe('small helpers', () => {
     expect(initials('  omar ')).toBe('O')
   })
 
+  it('makes call links from phone numbers written with spaces', () => {
+    expect(telHref('+250 785 612 438')).toBe('tel:+250785612438')
+    for (const phone of site.phones) expect(telHref(phone.number)).toMatch(/^tel:\+2507\d{8}$/)
+  })
+
   it('lists only the social links that are set', () => {
     for (const link of configuredSocialLinks()) expect(link.href).toMatch(/^https:\/\//)
     const set = Object.values(site.social).filter(Boolean).length
     expect(configuredSocialLinks()).toHaveLength(set)
   })
 
-  it('builds a WhatsApp link only when a number is set', () => {
-    // site is read-only in the app; the test changes it for a moment and puts it back.
-    const editable = site as { whatsapp: string | null }
-    const saved = editable.whatsapp
-    try {
-      editable.whatsapp = null
-      expect(whatsappHref('Hi')).toBeNull()
-      editable.whatsapp = '250788000000'
-      expect(whatsappHref()).toBe('https://wa.me/250788000000')
-      expect(whatsappHref('Hi there')).toBe('https://wa.me/250788000000?text=Hi%20there')
-    } finally {
-      editable.whatsapp = saved
-    }
+  it('builds WhatsApp links from phone numbers written with spaces', () => {
+    expect(whatsappHref('+250 785 612 438')).toBe('https://wa.me/250785612438')
+    expect(whatsappHref('+250 785 612 438', 'Hi there')).toBe('https://wa.me/250785612438?text=Hi%20there')
   })
 })

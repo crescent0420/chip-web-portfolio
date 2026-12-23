@@ -195,7 +195,6 @@ export const en = {
     email: 'Email',
     phone: 'Phone',
     whatsapp: 'WhatsApp',
-    messageUs: 'Message us',
     basedIn: 'Based in',
   },
 

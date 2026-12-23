@@ -11,7 +11,7 @@ export function NotFoundPage() {
       <section className="container-x grid min-h-[80svh] content-center pt-32 pb-20">
         <p className="eyebrow text-muted">Error 404</p>
         <h1 className="display-xl mt-6 text-[clamp(3rem,10vw,9rem)]">
-          <span className="line-mask"><span style={delay(0)}>Page not</span></span>
+          <span className="line-mask"><span style={delay(0)}>Page not</span></span>{" "}
           <span className="line-mask"><span style={delay(110)}><span className="text-gold-700">found.</span></span></span>
         </h1>
         <p className="reveal mt-8 max-w-xl text-xl text-muted">

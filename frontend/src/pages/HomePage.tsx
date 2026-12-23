@@ -25,8 +25,8 @@ export function HomePage() {
           <p className="eyebrow text-muted">{site.location}</p>
         </div>
         <h1 className="display-xl mt-8 text-[clamp(2.4rem,9vw,9.5rem)]">
-          <span className="line-mask"><span style={delay(0)}>Practical technology</span></span>
-          <span className="line-mask"><span style={delay(110)}>for the problems</span></span>
+          <span className="line-mask"><span style={delay(0)}>Practical technology</span></span>{" "}
+          <span className="line-mask"><span style={delay(110)}>for the problems</span></span>{" "}
           <span className="line-mask"><span style={delay(220)}><span className="text-gold-700">you actually have.</span></span></span>
         </h1>
         <div className="mt-14 grid gap-10 border-t border-line pt-8 md:grid-cols-12 md:items-end">

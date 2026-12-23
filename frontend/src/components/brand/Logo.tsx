@@ -22,7 +22,7 @@ export function Logo({ tone = 'light', showTagline = false }: { tone?: 'light' |
     <Link to="/" className="flex items-center gap-3" aria-label={`${site.fullName}, home`}>
       <LogoMark className={`size-9 ${onDark ? 'text-white' : 'text-ink'}`} />
       <span className="flex flex-col">
-        <span className="wordmark text-[1.55rem]">{site.name}</span>
+        <span className="wordmark text-[1.55rem]">{site.name}</span>{showTagline && " "}
         {showTagline && (
           <span className={`mt-1 text-[0.6rem] font-medium tracking-[0.42em] uppercase ${onDark ? 'text-white/60' : 'text-muted'}`}>
             Solutions

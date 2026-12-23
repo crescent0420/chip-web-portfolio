@@ -16,7 +16,8 @@ The design is adapted from the MIT-licensed Freeframe "Agency" template, see
 | Contact form | One Vercel serverless function, `frontend/api/contact.ts`, that emails the team through Resend. No database. |
 | Hosting | Vercel (project root: `frontend/`). Every merge to `main` goes live by itself. |
 
-Design documents: [requirements](docs/requirements.md), [contact API](docs/api.md).
+Design documents: [requirements](docs/requirements.md), [contact API](docs/api.md),
+[deployment and troubleshooting](docs/deployment.md).
 
 ## Run it on your computer
 
@@ -67,4 +68,5 @@ GitHub Actions (`.github/workflows/ci.yml`) runs all of the above on every pull 
 | `CONTACT_FROM_EMAIL` | Optional, only after a domain is verified in Resend |
 
 Never commit real keys; `frontend/.env.example` lists the names. After changing a variable,
-the next merge (or a redeploy of the **latest** deployment) picks it up.
+the next merge (or a redeploy of the **latest** deployment) picks it up. More in
+[docs/deployment.md](docs/deployment.md).

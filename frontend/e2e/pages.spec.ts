@@ -110,12 +110,16 @@ test.describe('content', () => {
     await expect(page.getByRole('region', { name: /Hategekimana Omar/ })).toHaveCount(0)
   })
 
-  test('About shows a card per member, with a photo or initials', async ({ page }) => {
+  test('About shows a card per member, each with a photo', async ({ page }) => {
     await page.goto('/about')
-    await expect(page.getByRole('img', { name: 'Photo of Ishimwe Crescent' })).toBeVisible()
-    await expect(page.getByText('MP', { exact: true })).toBeVisible()
+    for (const name of ['Ishimwe Crescent', 'Hategekimana Omar', 'Iradukunda Hirwa Divin', 'Mugwaneza Parfait']) {
+      const photo = page.getByRole('img', { name: `Photo of ${name}` })
+      await expect(photo).toBeVisible()
+      // The picture really loaded (a broken image has no natural width).
+      expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    }
     await expect(page.getByText('Software Developer', { exact: true })).toBeVisible()
-    await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveCount(2)
+    await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveCount(3)
     // C.H.I.P order
     await expect(page.locator('section[aria-labelledby="team-heading"]').getByRole('heading', { level: 3 })).toHaveText([
       'Ishimwe Crescent',

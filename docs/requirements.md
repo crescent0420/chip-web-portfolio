@@ -23,18 +23,18 @@ development, custom software, data work and IT consulting. The website has three
 - Opening any page other than `/` directly (or refreshing it) gives a Vercel 404, because
   the server is not told to send every path to the React app.
 
-## 3. The team (**Decided**)
+## 3. The team (**Decided**, answers from 23 Dec 2026)
 
-| Name | Role on the site | Personal portfolio |
-| --- | --- | --- |
-| Mugwaneza Parfait | Q1 | Q1 |
-| Ishimwe Crescent | Q1 | https://v0-ishimwe-crescent.vercel.app |
-| Iradukunda Divin | Q1 | Q1 |
-| Hategekimana Omar | Q1 | Q1 |
+| Name | Role on the site | One-line bio | Links |
+| --- | --- | --- | --- |
+| Mugwaneza Parfait | Backend / Full-Stack Developer / IT Support | Not waiting for the future to happen—showing up every day to build it. | [GitHub](https://github.com/Parfai27), [LinkedIn](https://www.linkedin.com/in/mugwaneza-parfait/), [Portfolio](https://mugwaneza-parfait-portfolio.vercel.app/) |
+| Ishimwe Crescent | Full-Stack & Mobile Developer *(draft, to approve)* | IT student at the University of Rwanda who turns everyday problems into working web and mobile apps, from Spring Boot APIs to Flutter. *(draft, to approve)* | [GitHub](https://github.com/crescent0420), [Portfolio](https://v0-ishimwe-crescent.vercel.app), LinkedIn (from the portfolio) |
+| Iradukunda Hirwa Divin | Cybersecurity Specialist / IT Support | Computer Science student at CCNY focused on Cybersecurity. I break things to help make them safer. | [GitHub](https://github.com/HirwaDivin1), [Résumé](https://github.com/HirwaDivin1/HirwaDivin1/blob/main/Hirwa_Divin_Resume.pdf), LinkedIn coming soon |
+| Hategekimana Omar | Comes later | Comes later | Comes later |
 
-Each member gets a card (name, role, short line, optional photo, link to their own
-portfolio and GitHub/LinkedIn). A link or photo that is not provided is simply not shown;
-no fake links or stock photos of people.
+Each member gets a card (name, role, short line, optional photo, links). A link or photo
+that is not provided is simply not shown; no fake links or stock photos of people.
+Until Omar's details arrive, his card shows only his name.
 
 ## 4. Pages
 
@@ -89,17 +89,15 @@ no fake links or stock photos of people.
 7. **Deployment:** Vercel settings and environment variables, test a real message end to end,
    fix the repo's website link.
 
-## 9. Open questions
+## 9. Answers and what is still open
 
-- **Q1. Team details.** For each member: the role to show (for example "Backend developer"),
-  a one-line bio, GitHub/LinkedIn, personal portfolio link, and whether they want a photo.
-- **Q2. Team projects.** Which projects did the team build together? For each: name, what it
-  does, who worked on it, and whether the code or a live link can be public. (Claude's
-  suggestion: Inzira, the hackathon project with Parfait, if the team is happy to show it.
-  The Simba, Isango and ACMS projects are Crescent's own, so they belong on Crescent's
-  portfolio, which the Work page links to.)
-- **Q3. Contact details.** The new team email, city, and optionally a phone/WhatsApp number
-  and team social accounts.
-- **Q4. Language.** English only for now (suggested), or also French/Kinyarwanda like the Portfolio?
-- **Q5. Services text.** `src/data/services.ts` is marked as a draft. Do the 6 services
-  match what the team really offers (for example, is hardware repair offered)?
+- **Q1. Team details.** Answered for Parfait and Divin (section 3). Crescent's card is a
+  draft written by Claude, waiting for Crescent's OK. **Still open:** Omar's details;
+  photos (none for now).
+- **Q2. Team projects.** **Decided:** Inzira (Team CHIP's hackathon project, now live at
+  https://inzira-6z8q.onrender.com) is the first team project. More can be added later.
+  Simba, Isango and ACMS are Crescent's own and stay on Crescent's portfolio.
+- **Q3. Contact details.** **Decided:** city is Kigali. **Still open:** the team email does not
+  exist yet. Until it does, the contact form is not switched on and the site shows no email.
+- **Q4. Language.** **Decided:** English only.
+- **Q5. Services text.** **Decided:** the 6 services are right; remove the "DRAFT" note in Step 5.

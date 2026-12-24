@@ -99,6 +99,7 @@ test.describe('content', () => {
     const crescent = page.getByRole('region', { name: 'Ishimwe Crescent’s work' })
     await expect(crescent.getByRole('link', { name: /Portfolio/ })).toHaveAttribute('href', 'https://v0-ishimwe-crescent.vercel.app')
     await expect(crescent.getByRole('link', { name: /Simba Supermarket/ })).toHaveAttribute('href', 'https://simba-supermarket-sepia.vercel.app')
+    await expect(crescent.getByRole('link', { name: /ACMS/ })).toHaveAttribute('href', 'https://acms-028j.onrender.com')
     const parfait = page.getByRole('region', { name: 'Mugwaneza Parfait’s work' })
     await expect(parfait.getByRole('link', { name: /Portfolio/ })).toHaveAttribute('href', 'https://mugwaneza-parfait-portfolio.vercel.app/')
     await expect(parfait.getByRole('listitem')).toContainText(['Akazi', 'Eagles Apartment', 'Ishurio'])

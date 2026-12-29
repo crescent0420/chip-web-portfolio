@@ -47,6 +47,18 @@ export const team: TeamMember[] = [
         title: 'DreamHome',
         link: { label: 'Live site', href: 'https://dreamhome-qdin.onrender.com' },
       },
+      {
+        title: 'ACMS',
+        link: { label: 'Live site', href: 'https://acms-028j.onrender.com' },
+      },
+      {
+        title: 'Gana',
+        link: { label: 'Live site', href: 'https://gana-kigali.onrender.com' },
+      },
+      {
+        title: 'CampusCart',
+        link: { label: 'Live site', href: 'https://campuscart-ur.vercel.app' },
+      },
     ],
   },
   {
